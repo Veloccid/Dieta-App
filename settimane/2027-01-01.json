@@ -1,0 +1,403 @@
+{
+ "inizio": "2027-01-01",
+ "fine": "2027-01-03",
+ "titolo": "Si parte",
+ "spesa_entro": "giovedì 31 dicembre, di mattina: venerdì 1 è festa",
+ "intro": "Tre giorni per entrare nel ritmo: corsa facile, lungo da 24, riposo.",
+ "anticipo": [
+  "Taglia il pane a fette e congelalo: lo tosti al momento.",
+  "Sabato sera lessa la quinoa: domenica il pranzo si monta in 5 minuti."
+ ],
+ "giorni": [
+  {
+   "data": "2027-01-01",
+   "tipo": "facile",
+   "corsa": "Facile 6 km, tardi in mattinata",
+   "kcal": 2750,
+   "pasti": [
+    {
+     "quando": "Dopo la corsa",
+     "nome": "Brunch: uova, pane e yogurt",
+     "items": [
+      [
+       "uova",
+       120
+      ],
+      [
+       "pane",
+       100
+      ],
+      [
+       "marmellata",
+       30
+      ],
+      [
+       "yogurt",
+       170
+      ],
+      [
+       "mirtilli",
+       60
+      ]
+     ],
+     "come": "Uova strapazzate in padella antiaderente, pane tostato. Se hai dormito poco: camminata al posto della corsa, stesso brunch.",
+     "porta": false
+    },
+    {
+     "quando": "Pranzo",
+     "nome": "Pasta al pomodoro e cacioricotta",
+     "items": [
+      [
+       "pastamais",
+       120
+      ],
+      [
+       "passata",
+       100
+      ],
+      [
+       "cacioricotta",
+       60
+      ],
+      [
+       "parmigiano",
+       15
+      ],
+      [
+       "rucola",
+       50
+      ],
+      [
+       "olio",
+       10
+      ],
+      [
+       "fondente",
+       20
+      ]
+     ],
+     "come": "Scalda lo spicchio d'aglio intero nell'olio e toglilo, poi passata e basilico per 10 minuti. Cacioricotta grattugiata alla fine.",
+     "porta": false
+    },
+    {
+     "quando": "Spuntino",
+     "nome": "Gallette, yogurt e banana",
+     "items": [
+      [
+       "gallette",
+       40
+      ],
+      [
+       "arachidi",
+       10
+      ],
+      [
+       "banana",
+       100
+      ],
+      [
+       "yogurt",
+       170
+      ]
+     ],
+     "come": "",
+     "porta": false
+    },
+    {
+     "quando": "Cena",
+     "nome": "Pre-lungo: riso, feta e carote",
+     "items": [
+      [
+       "riso",
+       140
+      ],
+      [
+       "feta",
+       50
+      ],
+      [
+       "parmigiano",
+       20
+      ],
+      [
+       "carote",
+       150
+      ],
+      [
+       "olio",
+       5
+      ]
+     ],
+     "come": "Riso in bianco mantecato con Parmigiano, carote cotte al vapore, feta sbriciolata. Cena 2-3 ore prima di dormire.",
+     "porta": false
+    },
+    {
+     "quando": "Pre-nanna",
+     "nome": "Proteine prima di dormire",
+     "items": [
+      [
+       "misurino",
+       25
+      ]
+     ],
+     "come": "Circa 30 minuti prima di andare a letto.",
+     "porta": false
+    }
+   ],
+   "nota": "Domani c'è il lungo: zero legumi, cena semplice, letto presto.",
+   "salti": "Niente corsa: togli le gallette dello spuntino, il resto resta uguale perché domani c'è il lungo."
+  },
+  {
+   "data": "2027-01-02",
+   "tipo": "lungo",
+   "corsa": "Lungo lento 24 km",
+   "kcal": 3860,
+   "pasti": [
+    {
+     "quando": "Prima del lungo",
+     "nome": "Pane e marmellata",
+     "items": [
+      [
+       "pane",
+       100
+      ],
+      [
+       "marmellata",
+       40
+      ]
+     ],
+     "come": "Circa un'ora prima, con un caffè. 200-300 ml d'acqua alla sveglia.",
+     "porta": false
+    },
+    {
+     "quando": "Durante",
+     "nome": "5 gel",
+     "items": [
+      [
+       "gel",
+       125
+      ]
+     ],
+     "come": "Circa 55 g di carboidrati l'ora: il primo al km 6-7, poi uno ogni 25 minuti. Sorsi d'acqua con ogni gel.",
+     "porta": false
+    },
+    {
+     "quando": "Subito dopo",
+     "nome": "Frullato di recupero",
+     "items": [
+      [
+       "misurino",
+       25
+      ],
+      [
+       "latte",
+       250
+      ],
+      [
+       "banana",
+       100
+      ]
+     ],
+     "come": "Entro 30-60 minuti.",
+     "porta": false
+    },
+    {
+     "quando": "Pranzo",
+     "nome": "Riso saltato con tofu",
+     "items": [
+      [
+       "riso",
+       160
+      ],
+      [
+       "tofu",
+       170
+      ],
+      [
+       "carote",
+       100
+      ],
+      [
+       "zucchine",
+       65
+      ],
+      [
+       "pane",
+       80
+      ],
+      [
+       "olio",
+       15
+      ],
+      [
+       "fondente",
+       20
+      ]
+     ],
+     "come": "Tofu a cubetti dorato in padella, poi verdure, riso lessato e un cucchiaio di tamari. Un pizzico di sale in più.",
+     "porta": false
+    },
+    {
+     "quando": "Spuntino",
+     "nome": "Yogurt, avena e fragole",
+     "items": [
+      [
+       "yogurt",
+       170
+      ],
+      [
+       "avena",
+       40
+      ],
+      [
+       "fragole",
+       65
+      ]
+     ],
+     "come": "",
+     "porta": false
+    },
+    {
+     "quando": "Cena",
+     "nome": "Cena libera con dolce",
+     "items": [],
+     "come": "Pizza a lunga lievitazione, o quello che vuoi. Niente alcol né gassate, senza cipolla se puoi scegliere. Dopo, 10-15 minuti a piedi.",
+     "porta": false,
+     "libera": true
+    }
+   ],
+   "nota": "Il pranzo è il pasto più importante della settimana: intero, sempre.",
+   "salti": "Lungo spostato a domenica: scambia sabato con domenica, pasti compresi. La cena libera resta la sera del lungo."
+  },
+  {
+   "data": "2027-01-03",
+   "tipo": "riposo",
+   "corsa": "Riposo totale",
+   "kcal": 2050,
+   "pasti": [
+    {
+     "quando": "Colazione",
+     "nome": "Yogurt, avena e arancia",
+     "items": [
+      [
+       "yogurt",
+       170
+      ],
+      [
+       "avena",
+       50
+      ],
+      [
+       "arancia",
+       130
+      ],
+      [
+       "misurino",
+       25
+      ]
+     ],
+     "come": "",
+     "porta": false
+    },
+    {
+     "quando": "Pranzo",
+     "nome": "Insalata di quinoa, uova e olive",
+     "items": [
+      [
+       "quinoa",
+       60
+      ],
+      [
+       "uova",
+       120
+      ],
+      [
+       "insalata",
+       80
+      ],
+      [
+       "pomodorini",
+       45
+      ],
+      [
+       "cetrioli",
+       75
+      ],
+      [
+       "olive",
+       20
+      ],
+      [
+       "olio",
+       10
+      ],
+      [
+       "fondente",
+       20
+      ]
+     ],
+     "come": "Quinoa sciacquata bene, 15 minuti di cottura. Uova sode.",
+     "porta": false
+    },
+    {
+     "quando": "Spuntino",
+     "nome": "Latte e proteine",
+     "items": [
+      [
+       "misurino",
+       25
+      ],
+      [
+       "latte",
+       250
+      ]
+     ],
+     "come": "",
+     "porta": false
+    },
+    {
+     "quando": "Cena",
+     "nome": "Patate, spinaci e cacioricotta",
+     "items": [
+      [
+       "patate",
+       350
+      ],
+      [
+       "spinaci",
+       150
+      ],
+      [
+       "cacioricotta",
+       80
+      ],
+      [
+       "parmigiano",
+       15
+      ],
+      [
+       "olio",
+       5
+      ]
+     ],
+     "come": "Patate al forno con rosmarino, spinaci ripassati con l'aglio intero da togliere.",
+     "porta": false
+    },
+    {
+     "quando": "Pre-nanna",
+     "nome": "Yogurt greco",
+     "items": [
+      [
+       "yogurt",
+       170
+      ]
+     ],
+     "come": "",
+     "porta": false
+    }
+   ],
+   "nota": "Giorno di riposo: −300 kcal, proteine piene.",
+   "salti": ""
+  }
+ ]
+}

@@ -3,942 +3,254 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dieta anti-gonfiore</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#065f46">
-<link rel="icon" href="data:,">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Velocci Food">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Velocci Food Program</title>
 <style>
-  :root{
-    --bg:#f1f0ed; --card:#ffffff; --ink:#1c1917; --ink-soft:#78716c; --line:#e7e5e4;
-    --brand:#065f46; --brand-soft:#ecfdf5;
-    --ok:#059669; --ok-soft:#ecfdf5;
-    --warn:#d97706; --warn-soft:#fffbeb;
-    --bad:#e11d48; --bad-soft:#fff1f2;
-  }
-  *{box-sizing:border-box;}
-  body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);}
-  .shell{min-height:100vh;display:flex;justify-content:center;}
-  .app{width:100%;max-width:440px;background:var(--bg);display:flex;flex-direction:column;min-height:100vh;}
-  @media(min-width:480px){ .app{box-shadow:0 0 40px rgba(0,0,0,.08); margin:24px 0; min-height:calc(100vh - 48px); border-radius:28px; overflow:hidden;} }
-  header.topbar{display:flex;align-items:center;gap:10px;padding:22px 20px 14px;}
-  .logo{width:40px;height:40px;border-radius:50%;background:var(--brand);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
-  h1{font-family:Georgia,serif;font-size:18px;margin:0;letter-spacing:-.2px;line-height:1.2;}
-  .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin:2px 0 0;}
-  main{flex:1;padding:0 20px 100px;}
-  nav.bottomnav{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));}
-  .navbtn{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;padding:4px 3px;cursor:pointer;color:var(--ink-soft);font-size:9px;}
-  .navbtn .ic{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;}
-  .navbtn.active{color:var(--brand);font-weight:600;}
-  .navbtn.active .ic{background:var(--brand);color:#fff;}
-
-  .segmented{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px;}
-  .seg{border:none;background:none;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:500;color:var(--ink-soft);cursor:pointer;}
-  .seg.active{background:var(--brand);color:#fff;}
-  .toprow{display:flex;align-items:center;justify-content:space-between;margin:14px 0 14px;}
-  .resetbtn{border:none;background:none;color:var(--ink-soft);font-size:12px;cursor:pointer;display:flex;align-items:center;gap:4px;}
-
-  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:12px;}
-  .card.dim{background:#ebe9e6;opacity:.65;}
-  .cardhead{display:flex;align-items:center;justify-content:space-between;cursor:pointer;}
-  .cardhead .left{display:flex;align-items:center;gap:10px;}
-  .ic-circle{width:36px;height:36px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
-  .ic-circle.dim{background:#ddd9d4;color:#a8a29e;}
-  .cardtitle{font-family:Georgia,serif;font-size:15px;margin:0;line-height:1.2;}
-  .cardsub{font-size:12px;color:var(--ok);margin:2px 0 0;}
-  .cardsub.dim{color:#a8a29e;}
-  .cardsub.muted{color:var(--ink-soft);}
-  .chev{color:#c4c0bb;font-size:13px;}
-
-  .counters{display:flex;align-items:center;gap:6px;}
-  .roundbtn{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink-soft);font-size:15px;display:flex;align-items:center;justify-content:center;cursor:pointer;line-height:0;}
-  .roundbtn.plus{background:var(--brand);border-color:var(--brand);color:#fff;}
-  .progress{height:6px;background:#efeceA;border-radius:99px;overflow:hidden;margin-top:10px;}
-  .progress > div{height:100%;border-radius:99px;background:var(--ok);transition:width .2s;}
-  .progress.full > div{background:var(--warn);}
-  .examplesbtn{margin-top:10px;border:none;background:none;color:var(--ink-soft);font-size:12px;cursor:pointer;padding:0;}
-
-  .itemlist{margin-top:8px;}
-  .item{display:flex;gap:9px;padding:8px 0;border-bottom:1px solid #f2f0ee;align-items:flex-start;}
-  .item:last-child{border-bottom:none;}
-  .dot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex-shrink:0;}
-  .item-name{font-size:13.5px;margin:0;line-height:1.3;}
-  .item-note{font-size:11.5px;color:var(--ink-soft);margin:2px 0 0;}
-  .item-risk{font-size:11px;font-weight:600;white-space:nowrap;flex-shrink:0;margin-left:auto;padding-left:6px;}
-
-  .search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:11px 16px;margin:14px 0;}
-  .search input{border:none;outline:none;background:none;font-size:14px;width:100%;color:var(--ink);}
-  .rule{display:flex;gap:7px;background:#f7f6f4;border-radius:10px;padding:9px 11px;font-size:12px;color:#57534e;margin-top:10px;}
-
-  .legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
-  .legendchip{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:11px;}
-
-  .alcohead{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
-  .alcohead .ic-circle{background:var(--warn-soft);color:var(--warn);}
-  .alcolist{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;}
-  .alcolist li{display:flex;gap:9px;font-size:13.5px;line-height:1.4;}
-  .alcolist b{font-weight:600;}
-  .alcosparkle{flex-shrink:0;}
-  .greencard{background:var(--ok-soft);border-color:#bbf0d8;}
-  .greencard .ic-circle{background:#fff;color:var(--ok);}
-  .greencard p.cardtitle{color:#065f46;}
-  .greencard .body{color:#065f46;font-size:13.5px;margin:0;}
-  .redcard{background:var(--bad-soft);border-color:#fecdd3;}
-  .redcard .ic-circle{background:#fff;color:var(--bad);}
-  .redcard p.cardtitle{color:#9f1239;}
-  .redcard .body{color:#9f1239;font-size:13.5px;margin:0;}
-  .footnote{display:flex;gap:7px;color:#a8a29e;font-size:11.5px;padding:4px 4px 18px;}
-
-  .introcard{background:#1c1917;border-radius:18px;padding:16px;margin-bottom:14px;}
-  .introcard p{color:#e7e5e4;font-size:13.5px;line-height:1.5;margin:0;}
-  .introcard b{color:#fff;}
-  .sectionlabel{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);margin:18px 2px 8px;}
-  .checklist{display:flex;flex-direction:column;gap:2px;}
-  .check-item{display:flex;align-items:flex-start;gap:10px;padding:9px 2px;cursor:pointer;}
-  .check-box{width:20px;height:20px;border-radius:7px;border:1.5px solid #d6d3ce;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;transition:background .15s;}
-  .check-text{font-size:13.5px;line-height:1.4;}
-  .check-item.done .check-box{background:var(--brand);border-color:var(--brand);}
-  .check-item.done .check-text{color:#a8a29e;text-decoration:line-through;}
-  .calmcard{background:var(--ok-soft);border:1px solid #bbf0d8;border-radius:18px;padding:15px;margin-top:16px;}
-  .calmcard p{color:#065f46;font-size:13px;line-height:1.5;margin:0;}
-  .calmcard .cardtitle{color:#065f46;margin-bottom:6px;}
-
-  .weekrow{display:flex;gap:6px;justify-content:space-between;margin:14px 0 6px;}
-  .daychip{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 2px;cursor:pointer;}
-  .daychip-name{font-size:10px;color:var(--ink-soft);}
-  .daychip-num{font-size:13px;font-weight:600;color:var(--ink);}
-  .daychip.istoday{border-color:var(--brand);}
-  .daychip.picked{background:var(--brand);}
-  .daychip.picked .daychip-name, .daychip.picked .daychip-num{color:#fff;}
-  .calbuttons{display:flex;flex-direction:column;gap:8px;margin:10px 0 4px;}
-  .calbtn{border:none;border-radius:12px;padding:11px;font-size:13px;font-weight:600;background:var(--brand);color:#fff;cursor:pointer;}
-  .calbtn.outline{background:#fff;border:1px solid var(--line);color:var(--ink);}
-  .addrow{display:flex;gap:8px;margin-top:8px;}
-  .addrow input{flex:1;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;outline:none;}
-  .addrow button{border:none;background:var(--brand);color:#fff;width:36px;border-radius:10px;font-size:16px;cursor:pointer;}
-
-  .backrow{display:flex;align-items:center;gap:8px;margin:4px 0 14px;cursor:pointer;}
-  .backrow .arrow{font-size:15px;color:var(--ink-soft);}
-  .backrow .label{font-size:13.5px;color:var(--ink-soft);font-weight:600;}
-
-  .menuitem{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 15px;margin-bottom:10px;cursor:pointer;}
-  .menuitem .left{display:flex;align-items:center;gap:12px;}
-  .menutitle{font-family:Georgia,serif;font-size:15px;margin:0;}
-  .menusub{font-size:11.5px;color:var(--ink-soft);margin:2px 0 0;}
-
-  .cardbody{font-size:13.5px;line-height:1.55;color:#44403c;margin:8px 0 0;}
-  .dosebadge{display:inline-block;background:var(--brand-soft);color:var(--brand);font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;margin-top:9px;}
-  .warnbadge{display:inline-block;background:var(--warn-soft);color:var(--warn);font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;margin-top:9px;}
-  .sourcelist{font-size:10.5px;color:#b5b1ab;line-height:1.7;padding:6px 4px 22px;}
-
-  .delbtn{margin-left:auto;color:#c4c0bb;font-size:14px;padding:2px 4px;flex-shrink:0;}
-
-  .genbtn{width:100%;border:none;border-radius:16px;padding:14px;font-size:15px;font-weight:700;background:var(--brand);color:#fff;cursor:pointer;letter-spacing:.01em;margin-bottom:14px;}
-  .genbtn:active{opacity:.85;}
-  .riccard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;}
-  .ricmeta{font-size:11.5px;color:var(--ink-soft);margin:4px 0 10px;}
-  .ricstep{display:flex;gap:10px;margin-bottom:8px;font-size:13.5px;line-height:1.45;}
-  .stepnum{width:20px;height:20px;border-radius:50%;background:var(--brand-soft);color:var(--brand);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
-  .ricnota{font-size:11.5px;background:#f7f6f4;border-radius:10px;padding:8px 10px;color:#57534e;margin-top:8px;}
-  .inglist{font-size:13px;color:#44403c;line-height:1.8;padding:4px 0 8px;}
-  .emptyrec{text-align:center;padding:40px 20px;color:var(--ink-soft);font-size:14px;}
+/* File generato: si modifica src/app.html, poi python3 build.py */
+@font-face{font-family:Pacifico;src:url(fonts/pacifico-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:'Bebas Neue';src:url(fonts/bebas-neue-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:Inter;font-weight:400;src:url(fonts/inter-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2);font-display:swap}
+@font-face{font-family:'Space Mono';font-weight:400;src:url(fonts/space-mono-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:'Space Mono';font-weight:700;src:url(fonts/space-mono-latin-700-normal.woff2);font-display:swap}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#173F2C;--verde:#1E7A4C;--soft:#EDF5F0;--muted:#557565;--line:rgba(30,122,76,.2);--rosso:#B23A22;--oro:#9A5F0C;--blu:#2B7BBF}
+html,body{background:#fff;color:var(--ink);font:400 16px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--blu);outline-offset:2px}
+.app{max-width:460px;margin:0 auto;padding:max(env(safe-area-inset-top),16px) 16px calc(env(safe-area-inset-bottom) + 96px)}
+.header{text-align:center;padding:16px 0 20px}
+.logo{font:400 3.4rem/1.15 Pacifico,cursive;color:var(--verde)}
+.deco{display:flex;align-items:center;gap:10px;margin:6px auto 2px;max-width:290px;font:400 .8rem 'Bebas Neue',sans-serif;letter-spacing:.24em;color:var(--muted);white-space:nowrap}
+.deco::before,.deco::after{content:'';flex:1;height:1.5px;background:var(--ink);opacity:.25}
+.tagline{font:400 1rem Pacifico,cursive;color:var(--muted)}
+.upd-row{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px}
+.upd-btn{font:400 1rem 'Bebas Neue',sans-serif;letter-spacing:.1em;background:none;color:var(--verde);border:1.5px solid var(--verde);border-radius:22px;padding:9px 18px}
+.upd-btn.new,.upd-btn:active{background:var(--verde);color:#fff}
+.upd-ver,.upd-msg{font:400 .72rem 'Space Mono',monospace;color:var(--muted)}
+.upd-msg{min-height:1.2em;margin-top:6px}
+.card{border:2px solid var(--ink);border-radius:12px;padding:16px;margin-bottom:12px;background:#fff}
+.lab{font:400 1.15rem 'Bebas Neue',sans-serif;letter-spacing:.13em;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.lab::after{content:'';flex:1;height:1.5px;background:currentColor;opacity:.15}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:12px}
+.days button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 0 7px;min-height:54px;line-height:1.1}
+.days b{display:block;font:400 1rem 'Bebas Neue',sans-serif;letter-spacing:.05em}
+.days span{font:400 .8rem 'Space Mono',monospace}
+.days button::after{content:'';display:block;width:8px;height:8px;border-radius:50%;margin:5px auto 0;background:var(--c)}
+.days .on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.t-riposo{--c:#9DB3A6}.t-facile{--c:var(--blu)}.t-qualita{--c:#D0432A}.t-doppio{--c:#D0432A}.t-lungo{--c:#E09A2B}
+.weeknav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.weeknav h2{font:400 1.5rem/1.1 'Bebas Neue',sans-serif;letter-spacing:.05em;text-align:center}
+.weeknav button{width:44px;height:44px;border:2px solid var(--ink);border-radius:8px;background:none;font-weight:600}
+.weeknav button:disabled{opacity:.25}
+.hero{background:var(--verde);color:#fff}
+.hero h1{font:400 2rem/1 'Bebas Neue',sans-serif;letter-spacing:.05em}
+.hero p{margin-top:4px}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 0}
+.kpi div{background:rgba(0,0,0,.2);border-radius:8px;padding:9px 4px;text-align:center;font-size:.8rem}
+.kpi b{display:block;font:700 1.2rem 'Space Mono',monospace}
+.hero .nota{border-top:1px solid rgba(255,255,255,.3);padding-top:10px;margin-top:12px;font-size:.95rem}
+.meal{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
+.meal.done{background:var(--soft);border-color:var(--verde)}
+.quando{font:400 1rem 'Bebas Neue',sans-serif;letter-spacing:.1em;color:var(--verde)}
+.meal h3{font-size:1.05rem;line-height:1.3;font-weight:600}
+.tick{grid-row:1/3;grid-column:2;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-weight:600;font-size:1.2rem;color:transparent}
+.tick[aria-pressed=true]{background:var(--verde);border-color:var(--verde);color:#fff}
+.meal ul{grid-column:1/-1;list-style:none;margin-top:8px}
+.meal li{display:flex;justify-content:space-between;gap:14px;padding:5px 0;border-top:1px solid var(--line);font-size:.95rem}
+.meal li span:last-child{font:700 .88rem/1.6 'Space Mono',monospace;text-align:right;flex-shrink:0;max-width:55%}
+.how{grid-column:1/-1;font-size:.9rem;color:var(--muted);margin-top:8px}
+.tag{display:inline-block;background:var(--soft);border-radius:20px;padding:2px 10px;font-size:.82rem;margin-top:8px;justify-self:start}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;font:400 1.15rem 'Bebas Neue',sans-serif;letter-spacing:.1em;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);padding:12px;margin-top:10px}
+.btn.pieno{background:var(--verde);border-color:var(--verde);color:#fff}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 14px}
+.seg button{border:1.5px solid var(--line);border-radius:8px;background:#fff;min-height:44px;font-size:.92rem}
+.seg .on{background:var(--ink);color:#fff}
+.conta{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.conta div{display:flex;align-items:center;gap:12px;font:700 1rem 'Space Mono',monospace}
+.conta button{width:44px;height:44px;border:2px solid var(--ink);border-radius:8px;background:none;font-size:1.2rem}
+textarea,input{width:100%;font-size:16px;border:1.5px solid var(--muted);border-radius:8px;padding:11px;background:#fff}
+.gg{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:12px 0}
+.gg:first-of-type{border-top:0}
+.gg b{font:400 1.15rem 'Bebas Neue',sans-serif;letter-spacing:.05em;display:flex;align-items:center;gap:8px}
+.gg b i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.gg b small{margin-left:auto;font:400 .78rem 'Space Mono',monospace;color:var(--muted)}
+.gg p{font-size:.93rem}.gg em{font-style:normal;color:var(--muted)}
+.sp{display:flex;align-items:center;gap:12px;width:100%;border:0;border-top:1px solid var(--line);background:none;text-align:left;padding:9px 0;min-height:48px}
+.sp i{width:24px;height:24px;border:2px solid var(--ink);border-radius:6px;flex-shrink:0;text-align:center;line-height:20px;font-style:normal;font-weight:600;color:transparent}
+.sp span{flex:1}.sp strong{font:700 .84rem 'Space Mono',monospace;text-align:right;max-width:48%}
+.sp[aria-pressed=true]{color:var(--muted)}.sp[aria-pressed=true] span{text-decoration:line-through}
+.sp[aria-pressed=true] i{background:var(--verde);border-color:var(--verde);color:#fff}
+.bar{height:8px;border-radius:8px;background:var(--soft);overflow:hidden;margin:8px 0 2px}.bar div{height:100%;background:var(--verde)}
+.riga{display:flex;gap:8px;margin-top:10px}.riga .btn{width:auto;margin:0;padding:0 18px}
+.small{font-size:.88rem;color:var(--muted)}
+.card ul.pl{padding-left:20px}.card ul.pl li{margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:.94rem}td{padding:8px 0;border-top:1px solid var(--line);vertical-align:top}td:first-child{font-weight:600;padding-right:12px;width:38%}
+.si b{color:var(--verde)}.no b{color:var(--rosso)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid var(--ink);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav div{max-width:460px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav button{border:0;background:none;font:400 1.02rem 'Bebas Neue',sans-serif;letter-spacing:.04em;min-height:56px;color:var(--muted)}
+nav .on{color:var(--verde);box-shadow:inset 0 4px 0 var(--verde)}
+svg text{font:400 11px 'Space Mono',monospace;fill:var(--muted)}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
-<div class="shell"><div class="app">
-  <header class="topbar">
-    <div class="logo">🍽️</div>
-    <div>
-      <h1>Dieta anti-gonfiore</h1>
-      <p class="eyebrow">Consultazione rapida</p>
-    </div>
+<div class="app">
+  <header class="header">
+    <div class="logo">Velocci</div>
+    <div class="deco">★ Roma · Eat to run ★</div>
+    <div class="tagline">food program</div>
+    <div class="upd-row"><button class="upd-btn" id="btn-upd">↻ AGGIORNA</button><span class="upd-ver" id="upd-ver"></span></div>
+    <div class="upd-msg" id="upd-msg" role="status"></div>
   </header>
-  <main id="content"></main>
-  <nav class="bottomnav">
-    <button class="navbtn" data-tab="oggi"><span class="ic">☀️</span>Oggi</button>
-    <button class="navbtn" data-tab="alimenti"><span class="ic">🔍</span>Alimenti</button>
-    <button class="navbtn" data-tab="ricette"><span class="ic">🍳</span>Ricette</button>
-    <button class="navbtn" data-tab="allenamenti"><span class="ic">🏃</span>Corsa</button>
-    <button class="navbtn" data-tab="spesa"><span class="ic">🛒</span>Spesa</button>
-    <button class="navbtn" data-tab="altro"><span class="ic">⋯</span>Altro</button>
-  </nav>
-</div></div>
-
+  <main id="main"></main>
+</div>
+<nav><div id="nav"></div></nav>
 <script>
-const RISK = {
-  ok: { label: "Via libera", color: "var(--ok)" },
-  moderato: { label: "Attenzione", color: "var(--warn)" },
-  alto: { label: "Limita/sostituisci", color: "var(--bad)" },
-};
-
-const CATEGORIES = [
-  { id:"magri", label:"Proteici magri", icon:"🥚", items:[
-    {name:"Affettato vegetale", risk:"moderato", note:"Scegli marche senza cipolla/aglio in polvere"},
-    {name:"Pasta di piselli", risk:"ok", note:"Porzione standard ok"},
-    {name:"Lupini", risk:"alto", note:"Porzioni piccole, non abituali"},
-    {name:"Nuggets / burger vegani", risk:"moderato", note:"Niente cipolla/aglio in polvere in etichetta"},
-    {name:"Cacioricotta, Feta", risk:"ok", note:"Porzioni standard ok"},
-    {name:"Fiocchi di formaggio, Ricotta", risk:"alto", note:"Versione delattosata o porzione piccola"},
-  ]},
-  { id:"grassi", label:"Proteici grassi", icon:"🧀", items:[
-    {name:"Uova", risk:"ok", note:"Libere, nessuna restrizione"},
-    {name:"Tofu compatto", risk:"ok", note:"Da preferire"},
-    {name:"Burger di soia", risk:"moderato", note:"Controlla cipolla/aglio/frumento"},
-    {name:"Brie, Camembert", risk:"ok", note:"Stagionati/erborinati: lattosio già ridotto"},
-    {name:"Mozzarella di bufala", risk:"alto", note:"Riduci porzione o alterna con stagionati"},
-    {name:"Caciotta, Scamorza", risk:"moderato", note:"Porzioni standard ok"},
-    {name:"Crescenza, Stracchino", risk:"alto", note:"Riduci / alterna con stagionati"},
-    {name:"Taleggio", risk:"moderato", note:"Ok"},
-    {name:"Parmigiano, Grana, Pecorino stag., Emmenthal stag., Caciocavallo, Burrino", risk:"ok", note:"Da preferire sempre"},
-  ]},
-  { id:"legumi", label:"Legumi", icon:"🫘",
-    rule:"Porzione: 30-40g sgocciolati, in scatola e ben sciacquati. Mai due legumi diversi nello stesso pasto.",
-    items:[
-      {name:"Lenticchie", risk:"ok", note:"Le più digeribili della scala"},
-      {name:"Piselli", risk:"ok", note:""},
-      {name:"Ceci", risk:"moderato", note:"Max 30-40g sgocciolati"},
-      {name:"Fagioli, cannellini, fave", risk:"alto", note:"Le meno digeribili, porzioni piccole"},
-    ]},
-  { id:"grassiveg", label:"Grassi vegetali", icon:"🫒", always:true, items:[
-    {name:"Avocado 35g", risk:"moderato", note:"Non aumentare la porzione"},
-    {name:"Burro di arachidi 15g", risk:"ok", note:"Libero"},
-    {name:"Hummus 30g", risk:"moderato", note:"Preferisci homemade senza aglio"},
-    {name:"Olio 10g", risk:"ok", note:"Libero"},
-    {name:"Olive 30g", risk:"ok", note:"Non marinate con aglio"},
-    {name:"Sughi grassi 15g", risk:"alto", note:"Solo homemade, senza cipolla/aglio fresco"},
-  ]},
-  { id:"condimenti", label:"Condimenti magri", icon:"🧂", always:true, items:[
-    {name:"Aceto, limone", risk:"ok", note:"Liberi"},
-    {name:"Salsa di soia / tamari", risk:"ok", note:"Preferisci il tamari (senza glutine)"},
-    {name:"Spezie pure", risk:"ok", note:"No ai mix con cipolla/aglio in polvere"},
-    {name:"Salsa BBQ industriale", risk:"alto", note:"Quasi sempre cipolla/aglio + sciroppo: fattela in casa"},
-  ]},
-  { id:"cereali", label:"Cereali", icon:"🌾", items:[
-    {name:"Pane 100g", risk:"moderato", note:"Preferisci lievitazione naturale (lievito madre)"},
-    {name:"Pasta 85g", risk:"ok", note:"Porzione standard ok"},
-    {name:"Piadina", risk:"moderato", note:"Stessa attenzione del pane"},
-    {name:"Patate 350g", risk:"ok", note:"Ottime, libere"},
-    {name:"Riso 90g", risk:"ok", note:"Ottimo, libero"},
-  ]},
-  { id:"verdure", label:"Verdure", icon:"🥬", always:true, items:[
-    {name:"Zucchine, carote, patate", risk:"ok", note:"Sempre"},
-    {name:"Lattuga, insalata, spinaci", risk:"ok", note:"Sempre"},
-    {name:"Cetrioli, peperoni, melanzane", risk:"ok", note:"Sempre"},
-    {name:"Pomodori", risk:"moderato", note:"Porzione moderata"},
-    {name:"Finocchi, fagiolini, zucca", risk:"moderato", note:"Porzione piccola"},
-    {name:"Cipolla, aglio (anche in polvere)", risk:"alto", note:"Evita sempre, in ogni forma"},
-    {name:"Porro, cavolfiore, funghi, carciofi", risk:"alto", note:"Limita / evita"},
-    {name:"Asparagi, cavolo, verza, broccoli", risk:"alto", note:"Ok solo in porzioni piccole"},
-  ]},
-];
-
-const TARGETS = {
-  magri:{pranzo:4,cena:3}, grassi:{pranzo:0,cena:3}, legumi:{pranzo:3,cena:0}, cereali:{pranzo:4,cena:null},
-};
-
-const SPESA_BASE = [
-  {id:"uova", name:"Uova", cat:"Proteine"},
-  {id:"tofu", name:"Tofu compatto", cat:"Proteine"},
-  {id:"parmigiano", name:"Parmigiano o Grana", cat:"Proteine"},
-  {id:"feta", name:"Feta o Cacioricotta", cat:"Proteine"},
-  {id:"pecorino", name:"Formaggio stagionato (Pecorino/Caciocavallo)", cat:"Proteine"},
-  {id:"lenticchie", name:"Lenticchie in scatola", cat:"Legumi"},
-  {id:"piselli", name:"Piselli in scatola", cat:"Legumi"},
-  {id:"riso", name:"Riso", cat:"Cereali"},
-  {id:"patate", name:"Patate", cat:"Cereali"},
-  {id:"pasta", name:"Pasta", cat:"Cereali"},
-  {id:"pane", name:"Pane a lievitazione naturale", cat:"Cereali"},
-  {id:"zucchine", name:"Zucchine", cat:"Verdure"},
-  {id:"carote", name:"Carote", cat:"Verdure"},
-  {id:"insalata", name:"Insalata o spinaci", cat:"Verdure"},
-  {id:"cetrioli", name:"Cetrioli", cat:"Verdure"},
-  {id:"peperoni", name:"Peperoni", cat:"Verdure"},
-  {id:"melanzane", name:"Melanzane", cat:"Verdure"},
-  {id:"olio", name:"Olio EVO", cat:"Grassi e condimenti"},
-  {id:"olive", name:"Olive", cat:"Grassi e condimenti"},
-  {id:"burroarachidi", name:"Burro di arachidi", cat:"Grassi e condimenti"},
-  {id:"limone", name:"Limone", cat:"Grassi e condimenti"},
-];
-const SPESA_CAT_ORDER = ["Proteine","Legumi","Cereali","Verdure","Grassi e condimenti","Altro"];
-const DAY_NAMES = ["Lun","Mar","Mer","Gio","Ven","Sab","Dom"];
-const DAY_ICS = ["MO","TU","WE","TH","FR","SA","SU"];
-
-function freshSpesaItems(){
-  return SPESA_BASE.map(it=>Object.assign({checked:false,custom:false}, it));
+// Il pulsante scarica la pagina senza cache, confronta APP_VERSION e ricarica. Spunte e pesate restano sul telefono.
+const APP_VERSION='2026-12-16.1';
+const S=[{"inizio":"2027-01-01","fine":"2027-01-03","titolo":"Si parte","spesa_entro":"giovedì 31 dicembre, di mattina: venerdì 1 è festa","intro":"Tre giorni per entrare nel ritmo: corsa facile, lungo da 24, riposo.","anticipo":["Taglia il pane a fette e congelalo: lo tosti al momento.","Sabato sera lessa la quinoa: domenica il pranzo si monta in 5 minuti."],"giorni":[{"data":"2027-01-01","tipo":"facile","corsa":"Facile 6 km, tardi in mattinata","kcal":2750,"pasti":[{"quando":"Dopo la corsa","nome":"Brunch: uova, pane e yogurt","items":[["uova",120],["pane",100],["marmellata",30],["yogurt",170],["mirtilli",60]],"come":"Uova strapazzate in padella antiaderente, pane tostato. Se hai dormito poco: camminata al posto della corsa, stesso brunch.","porta":false,"tot":[646,40,86],"righe":[["Uova","2 uova"],["Pane bianco a lievito madre","100 g"],["Marmellata di fragole o arance","30 g"],["Yogurt greco delattosato","170 g"],["Mirtilli (anche surgelati)","60 g"]]},{"quando":"Pranzo","nome":"Pasta al pomodoro e cacioricotta","items":[["pastamais",120],["passata",100],["cacioricotta",60],["parmigiano",15],["rucola",50],["olio",10],["fondente",20]],"come":"Scalda lo spicchio d'aglio intero nell'olio e toglilo, poi passata e basilico per 10 minuti. Cacioricotta grattugiata alla fine.","porta":false,"tot":[864,29,110],"righe":[["Pasta di riso o di mais","120 g"],["Passata di solo pomodoro","100 g"],["Cacioricotta","60 g"],["Parmigiano o Grana","15 g"],["Rucola","50 g"],["Olio extravergine","10 g (1 cucchiaio)"],["Cioccolato fondente, almeno 70%","20 g"]]},{"quando":"Spuntino","nome":"Gallette, yogurt e banana","items":[["gallette",40],["arachidi",10],["banana",100],["yogurt",170]],"come":"","porta":false,"tot":[414,24,64],"righe":[["Gallette di riso semplici","5 gallette"],["Burro di arachidi 100%","10 g"],["Banane ancora sode","1 banana"],["Yogurt greco delattosato","170 g"]]},{"quando":"Cena","nome":"Pre-lungo: riso, feta e carote","items":[["riso",140],["feta",50],["parmigiano",20],["carote",150],["olio",5]],"come":"Riso in bianco mantecato con Parmigiano, carote cotte al vapore, feta sbriciolata. Cena 2-3 ore prima di dormire.","porta":false,"tot":[807,25,123],"righe":[["Riso (basmati o carnaroli)","140 g"],["Feta","50 g"],["Parmigiano o Grana","20 g"],["Carote","150 g"],["Olio extravergine","5 g (1 cucchiaio)"]]},{"quando":"Pre-nanna","nome":"Proteine prima di dormire","items":[["misurino",25]],"come":"Circa 30 minuti prima di andare a letto.","porta":false,"tot":[98,19,0],"righe":[["Proteine in polvere","1 misurino"]]}],"nota":"Domani c'è il lungo: zero legumi, cena semplice, letto presto.","salti":"Niente corsa: togli le gallette dello spuntino, il resto resta uguale perché domani c'è il lungo.","giorno":"Venerdì","num":"1 gennaio","tot":[2830.0,136,382]},{"data":"2027-01-02","tipo":"lungo","corsa":"Lungo lento 24 km","kcal":3860,"pasti":[{"quando":"Prima del lungo","nome":"Pane e marmellata","items":[["pane",100],["marmellata",40]],"come":"Circa un'ora prima, con un caffè. 200-300 ml d'acqua alla sveglia.","porta":false,"tot":[370,9,77],"righe":[["Pane bianco a lievito madre","100 g"],["Marmellata di fragole o arance","40 g"]]},{"quando":"Durante","nome":"5 gel","items":[["gel",125]],"come":"Circa 55 g di carboidrati l'ora: il primo al km 6-7, poi uno ogni 25 minuti. Sorsi d'acqua con ogni gel.","porta":false,"tot":[500,0,125],"righe":[["Gel senza polioli (25 g di carboidrati)","5 gel"]]},{"quando":"Subito dopo","nome":"Frullato di recupero","items":[["misurino",25],["latte",250],["banana",100]],"come":"Entro 30-60 minuti.","porta":false,"tot":[302,29,36],"righe":[["Proteine in polvere","1 misurino"],["Latte delattosato","250 ml"],["Banane ancora sode","1 banana"]]},{"quando":"Pranzo","nome":"Riso saltato con tofu","items":[["riso",160],["tofu",170],["carote",100],["zucchine",65],["pane",80],["olio",15],["fondente",20]],"come":"Tofu a cubetti dorato in padella, poi verdure, riso lessato e un cucchiaio di tamari. Un pizzico di sale in più.","porta":false,"tot":[1300,45,189],"righe":[["Riso (basmati o carnaroli)","160 g"],["Tofu compatto, al naturale","170 g"],["Carote","100 g"],["Zucchine","65 g"],["Pane bianco a lievito madre","80 g"],["Olio extravergine","15 g (1 cucchiaio e mezzo)"],["Cioccolato fondente, almeno 70%","20 g"]]},{"quando":"Spuntino","nome":"Yogurt, avena e fragole","items":[["yogurt",170],["avena",40],["fragole",65]],"come":"","porta":false,"tot":[280,23,36],"righe":[["Yogurt greco delattosato","170 g"],["Fiocchi d'avena","40 g"],["Fragole (surgelate)","65 g"]]},{"quando":"Cena","nome":"Cena libera con dolce","items":[],"come":"Pizza a lunga lievitazione, o quello che vuoi. Niente alcol né gassate, senza cipolla se puoi scegliere. Dopo, 10-15 minuti a piedi.","porta":false,"libera":true,"tot":[1000,35,120],"righe":[]}],"nota":"Il pranzo è il pasto più importante della settimana: intero, sempre.","salti":"Lungo spostato a domenica: scambia sabato con domenica, pasti compresi. La cena libera resta la sera del lungo.","giorno":"Sabato","num":"2 gennaio","tot":[3750.0,141,582]},{"data":"2027-01-03","tipo":"riposo","corsa":"Riposo totale","kcal":2050,"pasti":[{"quando":"Colazione","nome":"Yogurt, avena e arancia","items":[["yogurt",170],["avena",50],["arancia",130],["misurino",25]],"come":"","porta":false,"tot":[456,44,52],"righe":[["Yogurt greco delattosato","170 g"],["Fiocchi d'avena","50 g"],["Arance","1 arancia"],["Proteine in polvere","1 misurino"]]},{"quando":"Pranzo","nome":"Insalata di quinoa, uova e olive","items":[["quinoa",60],["uova",120],["insalata",80],["pomodorini",45],["cetrioli",75],["olive",20],["olio",10],["fondente",20]],"come":"Quinoa sciacquata bene, 15 minuti di cottura. Uova sode.","porta":false,"tot":[643,25,50],"righe":[["Quinoa","60 g"],["Uova","2 uova"],["Lattuga","80 g"],["Pomodorini","45 g"],["Cetrioli","75 g"],["Olive","20 g"],["Olio extravergine","10 g (1 cucchiaio)"],["Cioccolato fondente, almeno 70%","20 g"]]},{"quando":"Spuntino","nome":"Latte e proteine","items":[["misurino",25],["latte",250]],"come":"","porta":false,"tot":[213,28,12],"righe":[["Proteine in polvere","1 misurino"],["Latte delattosato","250 ml"]]},{"quando":"Cena","nome":"Patate, spinaci e cacioricotta","items":[["patate",350],["spinaci",150],["cacioricotta",80],["parmigiano",15],["olio",5]],"come":"Patate al forno con rosmarino, spinaci ripassati con l'aglio intero da togliere.","porta":false,"tot":[576,32,65],"righe":[["Patate","350 g"],["Spinaci (anche surgelati)","150 g"],["Cacioricotta","80 g"],["Parmigiano o Grana","15 g"],["Olio extravergine","5 g (1 cucchiaio)"]]},{"quando":"Pre-nanna","nome":"Yogurt greco","items":[["yogurt",170]],"come":"","porta":false,"tot":[110,17,7],"righe":[["Yogurt greco delattosato","170 g"]]}],"nota":"Giorno di riposo: −300 kcal, proteine piene.","salti":"","giorno":"Domenica","num":"3 gennaio","tot":[2000.0,145,187]}],"spesa":[{"k":"yogurt","nome":"Yogurt greco delattosato","q":"5 vasetti da 170 g","cat":"Frigo","disp":false},{"k":"latte","nome":"Latte delattosato","q":"1 litro","cat":"Frigo","disp":false},{"k":"uova","nome":"Uova","q":"4 (confezione da 6)","cat":"Frigo","disp":false},{"k":"tofu","nome":"Tofu compatto, al naturale","q":"200 g","cat":"Frigo","disp":false},{"k":"feta","nome":"Feta","q":"50 g","cat":"Frigo","disp":false},{"k":"cacioricotta","nome":"Cacioricotta","q":"150 g","cat":"Frigo","disp":false},{"k":"parmigiano","nome":"Parmigiano o Grana","q":"50 g","cat":"Frigo","disp":false},{"k":"mirtilli","nome":"Mirtilli (anche surgelati)","q":"100 g","cat":"Frutta e verdura","disp":false},{"k":"fragole","nome":"Fragole (surgelate)","q":"100 g","cat":"Frutta e verdura","disp":false},{"k":"banana","nome":"Banane ancora sode","q":"2","cat":"Frutta e verdura","disp":false},{"k":"arancia","nome":"Arance","q":"1","cat":"Frutta e verdura","disp":false},{"k":"carote","nome":"Carote","q":"250 g","cat":"Frutta e verdura","disp":false},{"k":"zucchine","nome":"Zucchine","q":"100 g","cat":"Frutta e verdura","disp":false},{"k":"spinaci","nome":"Spinaci (anche surgelati)","q":"150 g","cat":"Frutta e verdura","disp":false},{"k":"insalata","nome":"Lattuga","q":"100 g","cat":"Frutta e verdura","disp":false},{"k":"rucola","nome":"Rucola","q":"50 g","cat":"Frutta e verdura","disp":false},{"k":"cetrioli","nome":"Cetrioli","q":"100 g","cat":"Frutta e verdura","disp":false},{"k":"pomodorini","nome":"Pomodorini","q":"50 g","cat":"Frutta e verdura","disp":false},{"k":"patate","nome":"Patate","q":"350 g","cat":"Frutta e verdura","disp":false},{"k":"riso","nome":"Riso (basmati o carnaroli)","q":"300 g","cat":"Dispensa","disp":true},{"k":"pastamais","nome":"Pasta di riso o di mais","q":"1 pacco da 500 g","cat":"Dispensa","disp":true},{"k":"quinoa","nome":"Quinoa","q":"100 g","cat":"Dispensa","disp":true},{"k":"avena","nome":"Fiocchi d'avena","q":"100 g","cat":"Dispensa","disp":true},{"k":"pane","nome":"Pane bianco a lievito madre","q":"300 g","cat":"Dispensa","disp":false},{"k":"gallette","nome":"Gallette di riso semplici","q":"5 (1 pacco)","cat":"Dispensa","disp":true},{"k":"passata","nome":"Passata di solo pomodoro","q":"1 bottiglia","cat":"Dispensa","disp":false},{"k":"misurino","nome":"Proteine in polvere","q":"4 misurini","cat":"Dispensa","disp":true},{"k":"arachidi","nome":"Burro di arachidi 100%","q":"50 g","cat":"Dispensa","disp":true},{"k":"olive","nome":"Olive","q":"50 g","cat":"Dispensa","disp":true},{"k":"olio","nome":"Olio extravergine","q":"50 g","cat":"Dispensa","disp":true},{"k":"fondente","nome":"Cioccolato fondente, almeno 70%","q":"1 tavoletta","cat":"Dispensa","disp":true},{"k":"marmellata","nome":"Marmellata di fragole o arance","q":"100 g","cat":"Dispensa","disp":true},{"k":"gel","nome":"Gel senza polioli (25 g di carboidrati)","q":"5","cat":"Dispensa","disp":true}],"pdf":"pdf/menu-2027-01-01.pdf","periodo":"1-3 gennaio"},{"inizio":"2027-01-04","fine":"2027-01-10","titolo":"Prima settimana piena","spesa_entro":"sabato 2 o domenica 3 gennaio. Mercoledì 6 è festa","intro":"58 km: ripetute martedì, medio e tennis mercoledì, lungo da 26 sabato.","anticipo":["Pane: affettalo e congelalo, lo tosti al momento.","Lenticchie e piselli: sciacqua tutta la scatola, usa 40 g e congela il resto in porzioni da 40 g.","Domenica sera lessa il riso per l'insalata di lunedì e tienilo in frigo.","Verdure delicate (lattuga, rucola, cetrioli) nei primi giorni; carote, radicchio e patate reggono fino a domenica."],"giorni":[{"data":"2027-01-04","tipo":"riposo","corsa":"Palestra, scheda A o C","kcal":2250,"pasti":[{"quando":"Colazione","nome":"Yogurt, avena e mirtilli","items":[["yogurt",170],["avena",50],["mirtilli",60],["misurino",25]],"come":"","porta":false,"tot":[429,43,44],"righe":[["Yogurt greco delattosato","170 g"],["Fiocchi d'avena","50 g"],["Mirtilli (anche surgelati)","60 g"],["Proteine in polvere","1 misurino"]]},{"quando":"Pranzo","nome":"Insalata di riso, lenticchie e feta","items":[["riso",80],["lenticchie",40],["feta",50],["carote",80],["pomodorini",45],["cetrioli",75],["olio",10],["fondente",20]],"come":"Riso lessato la sera prima. Le lenticchie vanno sciacquate a lungo sotto l'acqua.","porta":true,"tot":[717,19,87],"righe":[["Riso (basmati o carnaroli)","80 g"],["Lenticchie in scatola, sciacquate","40 g"],["Feta","50 g"],["Carote","80 g"],["Pomodorini","45 g"],["Cetrioli","75 g"],["Olio extravergine","10 g (1 cucchiaio)"],["Cioccolato fondente, almeno 70%","20 g"]]},{"quando":"Spuntino","nome":"Latte e proteine, prima della palestra","items":[["misurino",25],["latte",250],["arancia",130]],"come":"","porta":false,"tot":[274,29,28],"righe":[["Proteine in polvere","1 misurino"],["Latte delattosato","250 ml"],["Arance","1 arancia"]]},{"quando":"Cena","nome":"Frittata, patate e spinaci","items":[["uova",180],["pecorino",15],["patate",300],["spinaci",150],["olio",10]],"come":"Frittata al forno a 180 °C per 15 minuti con il Pecorino dentro. Patate a spicchi nello stesso forno, ma 25 minuti prima.","porta":false,"tot":[648,34,55],"righe":[["Uova","3 uova"],["Pecorino stagionato","15 g"],["Patate","300 g"],["Spinaci (anche surgelati)","150 g"],["Olio extravergine","10 g (1 cucchiaio)"]]},{"quando":"Pre-nanna","nome":"Yogurt greco","items":[["yogurt",170]],"come":"","porta":false,"tot":[110,17,7],"righe":[["Yogurt greco delattosato","170 g"]]}],"nota":"Deficit leggero di 300 kcal: si toglie dai cereali, mai dalle proteine.","salti":"Niente palestra: salta l'arancia dello spuntino, il resto uguale.","giorno":"Lunedì","num":"4 gennaio","tot":[2180.0,142,221]},{"data":"2027-01-05","tipo":"qualita","corsa":"5×1000 m, 12 km + palestra B","kcal":3280,"pasti":[{"quando":"Prima della corsa","nome":"Pane e marmellata","items":[["pane",80],["marmellata",30]],"come":"45-60 minuti prima.","porta":false,"tot":[291,7,60],"righe":[["Pane bianco a lievito madre","80 g"],["Marmellata di fragole o arance","30 g"]]},{"quando":"Dopo la corsa","nome":"Yogurt, avena e banana","items":[["yogurt",170],["avena",50],["banana",100],["misurino",25]],"come":"Entro un'ora.","porta":false,"tot":[484,44,60],"righe":[["Yogurt greco delattosato","170 g"],["Fiocchi d'avena","50 g"],["Banane ancora sode","1 banana"],["Proteine in polvere","1 misurino"]]},{"quando":"Pranzo","nome":"Pasta al pomodoro e cacioricotta","items":[["pastamais",130],["passata",100],["cacioricotta",70],["parmigiano",20],["rucola",50],["olio",10],["fondente",20]],"come":"Sugo con aglio intero da togliere e basilico. Se la porti via, condiscila già la mattina.","porta":true,"tot":[940,33,118],"righe":[["Pasta di riso o di mais","130 g"],["Passata di solo pomodoro","100 g"],["Cacioricotta","70 g"],["Parmigiano o Grana","20 g"],["Rucola","50 g"],["Olio extravergine","10 g (1 cucchiaio)"],["Cioccolato fondente, almeno 70%","20 g"]]},{"quando":"Spuntino","nome":"Prima della palestra: gallette e arancia","items":[["gallette",40],["arachidi",25],["arancia",130]],"come":"","porta":false,"tot":[366,11,52],"righe":[["Gallette di riso semplici","5 gallette"],["Burro di arachidi 100%","25 g"],["Arance","1 arancia"]]},{"quando":"Cena","nome":"Riso basmati e tofu al tamari","items":[["riso",140],["tofu",170],["carote",100],["peperone",40],["zucchine",60],["olio",10]],"come":"Tofu dorato 8 minuti, verdure a listarelle 5 minuti, riso e tamari alla fine.","porta":false,"tot":[864,36,126],"righe":[["Riso (basmati o carnaroli)","140 g"],["Tofu compatto, al naturale","170 g"],["Carote","100 g"],["Peperone rosso","40 g"],["Zucchine","60 g"],["Olio extravergine","10 g (1 cucchiaio)"]]},{"quando":"Pre-nanna","nome":"Proteine prima di dormire","items":[["misurino",25],["latte",200]],"come":"Circa 30 minuti prima di andare a letto.","porta":false,"tot":[190,26,10],"righe":[["Proteine in polvere","1 misurino"],["Latte delattosato","200 ml"]]}],"nota":"Giornata più intensa: cereali pieni a ogni pasto.","salti":"Niente ripetute: salta pane e marmellata del mattino e scendi a 80 g di riso a cena.","giorno":"Martedì","num":"5 gennaio","tot":[3140.0,156,426]},{"data":"2027-01-06","tipo":"doppio","corsa":"Medio 13 km + tennis","kcal":3480,"pasti":[{"quando":"Prima della corsa","nome":"Pane e marmellata","items":[["pane",60],["marmellata",25]],"come":"45-60 minuti prima.","porta":false,"tot":[224,6,47],"righe":[["Pane bianco a lievito madre","60 g"],["Marmellata di fragole o arance","25 g"]]},{"quando":"Dopo la corsa","nome":"Yogurt, avena e fragole","items":[["yogurt",170],["avena",50],["fragole",65],["misurino",25]],"come":"Entro un'ora.","porta":false,"tot":[415,43,42],"righe":[["Yogurt greco delattosato","170 g"],["Fiocchi d'avena","50 g"],["Fragole (surgelate)","65 g"],["Proteine in polvere","1 misurino"]]},{"quando":"Pranzo","nome":"Risotto con piselli e zucchine","items":[["riso",150],["piselli",40],["zucchine",65],["feta",50],["parmigiano",20],["olio",10],["pane",60],["fondente",20]],"come":"Brodo di sole carote, mai il dado. Feta e Parmigiano per mantecare.","porta":false,"tot":[1142,34,163],"righe":[["Riso (basmati o carnaroli)","150 g"],["Piselli in scatola, sciacquati","40 g"],["Zucchine","65 g"],["Feta","50 g"],["Parmigiano o Grana","20 g"],["Olio extravergine","10 g (1 cucchiaio)"],["Pane bianco a lievito madre","60 g"],["Cioccolato fondente, almeno 70%","20 g"]]},{"quando":"Spuntino","nome":"Prima del tennis: gallette e banana","items":[["gallette",40],["arachidi",25],["banana",100]],"come":"2-3 ore prima.","porta":false,"tot":[394,11,59],"righe":[["Gallette di riso semplici","5 gallette"],["Burro di arachidi 100%","25 g"],["Banane ancora sode","1 banana"]]},{"quando":"Cena","nome":"Dopo il tennis: patate, uova ed Emmenthal","items":[["patate",450],["uova",120],["emmenthal",35],["insalata",80],["pane",60],["olio",15]],"come":"Patate lesse schiacciate con olio e rosmarino, uova sode, insalata.","porta":false,"tot":[944,38,111],"righe":[["Patate","450 g"],["Uova","2 uova"],["Emmenthal stagionato","35 g"],["Lattuga","80 g"],["Pane bianco a lievito madre","60 g"],["Olio extravergine","15 g (1 cucchiaio e mezzo)"]]},{"quando":"Pre-nanna","nome":"Proteine prima di dormire","items":[["misurino",25],["latte",200]],"come":"Circa 30 minuti prima di andare a letto.","porta":false,"tot":[190,26,10],"righe":[["Proteine in polvere","1 misurino"],["Latte delattosato","200 ml"]]}],"nota":"Doppia seduta: lo spuntino prima del tennis non si salta.","salti":"Niente tennis: salta le gallette e togli il pane a cena.","giorno":"Mercoledì","num":"6 gennaio","tot":[3310.0,157,432]},{"data":"2027-01-07","tipo":"riposo","corsa":"Riposo totale","kcal":2050,"pasti":[{"quando":"Colazione","nome":"Uova strapazzate e pane","items":[["uova",120],["pane",80],["mandarini",70]],"come":"","porta":false,"tot":[409,21,52],"righe":[["Uova","2 uova"],["Pane bianco a lievito madre","80 g"],["Mandarini","1 mandarino"]]},{"quando":"Pranzo","nome":"Quinoa, tofu, carote e radicchio","items":[["quinoa",60],["tofu",150],["carote",100],["radicchio",80],["olio",10],["fondente",20]],"come":"Radicchio scottato in padella con il tofu, buono anche freddo.","porta":true,"tot":[681,33,56],"righe":[["Quinoa","60 g"],["Tofu compatto, al naturale","150 g"],["Carote","100 g"],["Radicchio","80 g"],["Olio extravergine","10 g (1 cucchiaio)"],["Cioccolato fondente, almeno 70%","20 g"]]},{"quando":"Spuntino","nome":"Latte, proteine e mirtilli","items":[["misurino",25],["latte",250],["mirtilli",60]],"come":"","porta":false,"tot":[247,28,20],"righe":[["Proteine in polvere","1 misurino"],["Latte delattosato","250 ml"],["Mirtilli (anche surgelati)","60 g"]]},{"quando":"Cena","nome":"Patate, bietole e cacioricotta","items":[["patate",300],["bietole",150],["cacioricotta",80],["parmigiano",15],["olio",5]],"come":"Bietole lessate e ripassate. Cacioricotta a fette, calda in padella per 2 minuti.","porta":false,"tot":[531,29,58],"righe":[["Patate","300 g"],["Bietole","150 g"],["Cacioricotta","80 g"],["Parmigiano o Grana","15 g"],["Olio extravergine","5 g (1 cucchiaio)"]]},{"quando":"Pre-nanna","nome":"Yogurt e proteine","items":[["yogurt",170],["misurino",25]],"come":"Mescola le proteine nello yogurt.","porta":false,"tot":[208,36,7],"righe":[["Yogurt greco delattosato","170 g"],["Proteine in polvere","1 misurino"]]}],"nota":"Giorno di riposo: −300 kcal, proteine piene.","salti":"","giorno":"Giovedì","num":"7 gennaio","tot":[2080.0,147,193]},{"data":"2027-01-08","tipo":"facile","corsa":"Facile 7 km","kcal":2750,"pasti":[{"quando":"Dopo la corsa","nome":"Yogurt, avena e banana","items":[["yogurt",170],["avena",50],["banana",100],["misurino",25]],"come":"Corsa a digiuno, poi questo entro un'ora.","porta":false,"tot":[484,44,60],"righe":[["Yogurt greco delattosato","170 g"],["Fiocchi d'avena","50 g"],["Banane ancora sode","1 banana"],["Proteine in polvere","1 misurino"]]},{"quando":"Pranzo","nome":"Pasta con fagiolini, pomodorini e Pecorino","items":[["pastamais",130],["fagiolini",75],["pomodorini",45],["pecorino",35],["olio",10],["fondente",20]],"come":"Fagiolini lessati nell'acqua della pasta, pomodorini saltati, Pecorino alla fine.","porta":true,"tot":[834,22,114],"righe":[["Pasta di riso o di mais","130 g"],["Fagiolini (anche surgelati)","75 g"],["Pomodorini","45 g"],["Pecorino stagionato","35 g"],["Olio extravergine","10 g (1 cucchiaio)"],["Cioccolato fondente, almeno 70%","20 g"]]},{"quando":"Spuntino","nome":"Gallette, yogurt e un mandarino","items":[["gallette",40],["arachidi",10],["yogurt",170],["mandarini",70]],"come":"","porta":false,"tot":[362,23,50],"righe":[["Gallette di riso semplici","5 gallette"],["Burro di arachidi 100%","10 g"],["Yogurt greco delattosato","170 g"],["Mandarini","1 mandarino"]]},{"quando":"Cena","nome":"Pre-lungo: riso, feta e carote","items":[["riso",160],["feta",50],["parmigiano",25],["carote",150],["olio",5]],"come":"Riso in bianco, carote cotte, feta. Cena 2-3 ore prima di dormire.","porta":false,"tot":[896,28,139],"righe":[["Riso (basmati o carnaroli)","160 g"],["Feta","50 g"],["Parmigiano o Grana","25 g"],["Carote","150 g"],["Olio extravergine","5 g (1 cucchiaio)"]]},{"quando":"Pre-nanna","nome":"Proteine prima di dormire","items":[["misurino",25]],"come":"Circa 30 minuti prima di andare a letto.","porta":false,"tot":[98,19,0],"righe":[["Proteine in polvere","1 misurino"]]}],"nota":"Domani 26 km: zero legumi e cena ricca di riso.","salti":"Niente corsa: salta la banana. La cena resta intera, serve al lungo.","giorno":"Venerdì","num":"8 gennaio","tot":[2670.0,135,362]},{"data":"2027-01-09","tipo":"lungo","corsa":"Lungo 26 km, ultimi 6 a ritmo maratona","kcal":3990,"pasti":[{"quando":"Prima del lungo","nome":"Pane e marmellata","items":[["pane",100],["marmellata",40]],"come":"Circa un'ora prima, con un caffè.","porta":false,"tot":[370,9,77],"righe":[["Pane bianco a lievito madre","100 g"],["Marmellata di fragole o arance","40 g"]]},{"quando":"Durante","nome":"6 gel","items":[["gel",150]],"come":"Circa 60 g di carboidrati l'ora: il primo al km 6-7, poi uno ogni 25 minuti. Uno prima dei 6 km a ritmo maratona.","porta":false,"tot":[600,0,150],"righe":[["Gel senza polioli (25 g di carboidrati)","6 gel"]]},{"quando":"Subito dopo","nome":"Frullato di recupero","items":[["misurino",25],["latte",250],["banana",100]],"come":"Entro 30-60 minuti.","porta":false,"tot":[302,29,36],"righe":[["Proteine in polvere","1 misurino"],["Latte delattosato","250 ml"],["Banane ancora sode","1 banana"]]},{"quando":"Pranzo","nome":"Pasta al pomodoro, tofu e Parmigiano","items":[["pastamais",160],["passata",100],["tofu",150],["parmigiano",20],["carote",100],["pane",80],["olio",10],["fondente",20]],"come":"Tofu sbriciolato e dorato, poi nel sugo come un ragù. Un pizzico di sale in più.","porta":false,"tot":[1339,50,191],"righe":[["Pasta di riso o di mais","160 g"],["Passata di solo pomodoro","100 g"],["Tofu compatto, al naturale","150 g"],["Parmigiano o Grana","20 g"],["Carote","100 g"],["Pane bianco a lievito madre","80 g"],["Olio extravergine","10 g (1 cucchiaio)"],["Cioccolato fondente, almeno 70%","20 g"]]},{"quando":"Spuntino","nome":"Yogurt, avena e fragole","items":[["yogurt",170],["avena",40],["fragole",65]],"come":"","porta":false,"tot":[280,23,36],"righe":[["Yogurt greco delattosato","170 g"],["Fiocchi d'avena","40 g"],["Fragole (surgelate)","65 g"]]},{"quando":"Cena","nome":"Cena libera con dolce","items":[],"come":"Pizza a lunga lievitazione, o quello che vuoi. Niente alcol né gassate, senza cipolla se puoi scegliere. Dopo, 10-15 minuti a piedi.","porta":false,"libera":true,"tot":[1000,35,120],"righe":[]}],"nota":"Pranzo intero, sempre. La sera è la cena libera.","salti":"Lungo spostato a domenica: scambia sabato con domenica, pasti compresi.","giorno":"Sabato","num":"9 gennaio","tot":[3890.0,145,610]},{"data":"2027-01-10","tipo":"riposo","corsa":"Riposo totale","kcal":2050,"pasti":[{"quando":"Colazione","nome":"Yogurt, avena e mandarini","items":[["yogurt",170],["avena",40],["mandarini",70],["misurino",25]],"come":"","porta":false,"tot":[394,42,40],"righe":[["Yogurt greco delattosato","170 g"],["Fiocchi d'avena","40 g"],["Mandarini","1 mandarino"],["Proteine in polvere","1 misurino"]]},{"quando":"Pranzo","nome":"Polenta, tempeh e radicchio","items":[["polenta",70],["tempeh",130],["radicchio",80],["olio",10],["fondente",20]],"come":"Tempeh a fette, 4 minuti per lato con tamari. Radicchio in padella accanto.","porta":false,"tot":[723,33,74],"righe":[["Polenta istantanea","70 g"],["Tempeh al naturale","130 g"],["Radicchio","80 g"],["Olio extravergine","10 g (1 cucchiaio)"],["Cioccolato fondente, almeno 70%","20 g"]]},{"quando":"Spuntino","nome":"Arancia e Parmigiano","items":[["arancia",130],["parmigiano",25]],"come":"","porta":false,"tot":[159,9,16],"righe":[["Arance","1 arancia"],["Parmigiano o Grana","25 g"]]},{"quando":"Cena","nome":"Omelette, patate e spinaci","items":[["uova",120],["emmenthal",30],["patate",350],["spinaci",150],["olio",5]],"come":"","porta":false,"tot":[619,33,63],"righe":[["Uova","2 uova"],["Emmenthal stagionato","30 g"],["Patate","350 g"],["Spinaci (anche surgelati)","150 g"],["Olio extravergine","5 g (1 cucchiaio)"]]},{"quando":"Pre-nanna","nome":"Yogurt greco","items":[["yogurt",170]],"come":"","porta":false,"tot":[110,17,7],"righe":[["Yogurt greco delattosato","170 g"]]}],"nota":"Dopo la cena libera si torna al menu, senza compensare.","salti":"","giorno":"Domenica","num":"10 gennaio","tot":[2010.0,134,199]}],"spesa":[{"k":"yogurt","nome":"Yogurt greco delattosato","q":"10 vasetti da 170 g","cat":"Frigo","disp":false},{"k":"latte","nome":"Latte delattosato","q":"1,5 litri","cat":"Frigo","disp":false},{"k":"uova","nome":"Uova","q":"9 (confezione da 10)","cat":"Frigo","disp":false},{"k":"tofu","nome":"Tofu compatto, al naturale","q":"500 g","cat":"Frigo","disp":false},{"k":"tempeh","nome":"Tempeh al naturale","q":"150 g","cat":"Frigo","disp":false},{"k":"feta","nome":"Feta","q":"150 g","cat":"Frigo","disp":false},{"k":"cacioricotta","nome":"Cacioricotta","q":"150 g","cat":"Frigo","disp":false},{"k":"parmigiano","nome":"Parmigiano o Grana","q":"150 g","cat":"Frigo","disp":false},{"k":"pecorino","nome":"Pecorino stagionato","q":"50 g","cat":"Frigo","disp":false},{"k":"emmenthal","nome":"Emmenthal stagionato","q":"100 g","cat":"Frigo","disp":false},{"k":"mirtilli","nome":"Mirtilli (anche surgelati)","q":"150 g","cat":"Frutta e verdura","disp":false},{"k":"fragole","nome":"Fragole (surgelate)","q":"150 g","cat":"Frutta e verdura","disp":false},{"k":"banana","nome":"Banane ancora sode","q":"4","cat":"Frutta e verdura","disp":false},{"k":"arancia","nome":"Arance","q":"3","cat":"Frutta e verdura","disp":false},{"k":"mandarini","nome":"Mandarini","q":"3","cat":"Frutta e verdura","disp":false},{"k":"carote","nome":"Carote","q":"600 g","cat":"Frutta e verdura","disp":false},{"k":"zucchine","nome":"Zucchine","q":"150 g","cat":"Frutta e verdura","disp":false},{"k":"spinaci","nome":"Spinaci (anche surgelati)","q":"300 g","cat":"Frutta e verdura","disp":false},{"k":"bietole","nome":"Bietole","q":"150 g","cat":"Frutta e verdura","disp":false},{"k":"radicchio","nome":"Radicchio","q":"200 g","cat":"Frutta e verdura","disp":false},{"k":"insalata","nome":"Lattuga","q":"100 g","cat":"Frutta e verdura","disp":false},{"k":"rucola","nome":"Rucola","q":"50 g","cat":"Frutta e verdura","disp":false},{"k":"cetrioli","nome":"Cetrioli","q":"100 g","cat":"Frutta e verdura","disp":false},{"k":"pomodorini","nome":"Pomodorini","q":"100 g","cat":"Frutta e verdura","disp":false},{"k":"peperone","nome":"Peperone rosso","q":"50 g","cat":"Frutta e verdura","disp":false},{"k":"fagiolini","nome":"Fagiolini (anche surgelati)","q":"100 g","cat":"Frutta e verdura","disp":false},{"k":"patate","nome":"Patate","q":"1,4 kg","cat":"Frutta e verdura","disp":false},{"k":"riso","nome":"Riso (basmati o carnaroli)","q":"600 g","cat":"Dispensa","disp":true},{"k":"pastamais","nome":"Pasta di riso o di mais","q":"1 pacco da 500 g","cat":"Dispensa","disp":true},{"k":"quinoa","nome":"Quinoa","q":"100 g","cat":"Dispensa","disp":true},{"k":"polenta","nome":"Polenta istantanea","q":"100 g","cat":"Dispensa","disp":true},{"k":"avena","nome":"Fiocchi d'avena","q":"300 g","cat":"Dispensa","disp":true},{"k":"pane","nome":"Pane bianco a lievito madre","q":"600 g","cat":"Dispensa","disp":false},{"k":"gallette","nome":"Gallette di riso semplici","q":"15 (1 pacco)","cat":"Dispensa","disp":true},{"k":"lenticchie","nome":"Lenticchie in scatola","q":"1 scatola piccola","cat":"Dispensa","disp":false},{"k":"piselli","nome":"Piselli in scatola","q":"1 scatola piccola","cat":"Dispensa","disp":false},{"k":"passata","nome":"Passata di solo pomodoro","q":"1 bottiglia","cat":"Dispensa","disp":false},{"k":"misurino","nome":"Proteine in polvere","q":"12 misurini","cat":"Dispensa","disp":true},{"k":"arachidi","nome":"Burro di arachidi 100%","q":"100 g","cat":"Dispensa","disp":true},{"k":"olio","nome":"Olio extravergine","q":"150 g","cat":"Dispensa","disp":true},{"k":"fondente","nome":"Cioccolato fondente, almeno 70%","q":"2 tavolette","cat":"Dispensa","disp":true},{"k":"marmellata","nome":"Marmellata di fragole o arance","q":"100 g","cat":"Dispensa","disp":true},{"k":"gel","nome":"Gel senza polioli (25 g di carboidrati)","q":"6","cat":"Dispensa","disp":true}],"pdf":"pdf/menu-2027-01-04.pdf","periodo":"4-10 gennaio"}];
+(()=>{const p=new URLSearchParams(location.search);if(p.has('v'))history.replaceState({},'',location.pathname)})();
+async function remoteVersion(){const r=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/const APP_VERSION='([^']+)'/);return m?m[1]:null}
+function reloadFresh(){location.replace(location.pathname+'?v='+Date.now())}
+async function checkUpdate(manual){
+  const b=$('btn-upd'),msg=$('upd-msg');if(manual)msg.textContent='Controllo…';
+  try{const rv=await remoteVersion();
+    if(rv&&rv!==APP_VERSION){if(manual){msg.textContent='Nuova versione, ricarico…';reloadFresh();return}
+      b.classList.add('new');b.textContent='↻ NUOVA VERSIONE';msg.textContent='Tocca per scaricare il menu nuovo'}
+    else if(manual){msg.textContent='Sei già all’ultima versione';setTimeout(()=>msg.textContent='',2500)}
+  }catch(e){if(manual)msg.textContent='Sei senza rete: riprova tra poco'}
 }
-function todayIndex(){ const day = new Date().getDay(); return day===0?6:day-1; }
-function getWeekDates(d){
-  d = d || new Date();
-  const date = new Date(d.getTime()); date.setHours(0,0,0,0);
-  const idx = date.getDay()===0?6:date.getDay()-1;
-  const monday = new Date(date); monday.setDate(date.getDate()-idx);
-  const days = [];
-  for(let i=0;i<7;i++){ const d2=new Date(monday); d2.setDate(monday.getDate()+i); days.push(d2); }
-  return days;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem('tavola:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('tavola:'+k,JSON.stringify(v))}catch(e){}}};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const OGGI=()=>iso(new Date());
+const it=x=>x.toFixed(1).replace('.',',');
+const ACQUA={riposo:8,facile:10,qualita:12,doppio:13,lungo:13};
+let tab='oggi',w=0,g=0;
+function vaiOggi(){const t=OGGI();w=S.findIndex(s=>t<=s.fine);if(w<0)w=S.length-1;g=S[w].giorni.findIndex(d=>d.data===t);if(g<0)g=t>S[w].fine?S[w].giorni.length-1:0}
+const giorno=()=>S[w].giorni[g];
+const diario=d=>LS.get('d:'+d,{m:{},a:0,g:null,n:'',s:false});
+const salva=(d,o)=>LS.set('d:'+d,o);
+const weeknav=()=>`<div class="weeknav"><button data-w="-1" aria-label="Settimana prima" ${w?'':'disabled'}>‹</button><h2>${esc(S[w].periodo)}</h2><button data-w="1" aria-label="Settimana dopo" ${w<S.length-1?'':'disabled'}>›</button></div>`;
+
+function vOggi(){
+  const s=S[w],d=giorno(),x=diario(d.data),t=OGGI(),diff=Math.round((new Date(S[0].inizio+'T12:00')-new Date(t+'T12:00'))/864e5),ac=ACQUA[d.tipo];
+  const fine=t>S[S.length-1].fine;
+  return weeknav()+`<div class="days">${s.giorni.map((k,i)=>`<button data-g="${i}" class="t-${k.tipo}${i===g?' on':''}" aria-label="${k.giorno} ${k.num}"><b>${k.giorno.slice(0,3)}</b><span>${+k.data.slice(8)}</span></button>`).join('')}</div>
+  <section class="card hero"><h1>${d.data===t?'Oggi, ':''}${d.giorno} ${d.num}</h1><p>${esc(d.corsa)}</p>
+    <div class="kpi"><div><b>${d.tot[0].toLocaleString('it-IT',{useGrouping:'always'})}</b>kcal circa</div><div><b>${d.tot[1]} g</b>proteine</div><div><b>${d.tot[2]} g</b>carboidrati</div></div>
+    <p class="nota">${esc(d.nota)}</p>${diff>0?`<p class="nota">Si parte ${diff===1?'domani':'tra '+diff+' giorni'}. Intanto puoi guardare menu e spesa.</p>`:''}${fine?'<p class="nota">Il menu nuovo non c’è ancora su questo telefono: tocca AGGIORNA in alto.</p>':''}</section>
+  ${d.pasti.map(p=>`<section class="card meal${x.m[p.quando]?' done':''}"><div class="quando">${esc(p.quando)}</div><h3>${esc(p.nome)}</h3><button class="tick" data-m="${esc(p.quando)}" aria-pressed="${!!x.m[p.quando]}" aria-label="Fatto: ${esc(p.quando)}">✓</button>
+    ${p.righe.length?`<ul>${p.righe.map(r=>`<li><span>${esc(r[0])}</span><span>${esc(r[1])}</span></li>`).join('')}</ul>`:''}${p.come?`<p class="how">${esc(p.come)}</p>`:''}${p.porta?'<span class="tag">Si può portare via</span>':''}</section>`).join('')}
+  ${d.salti?`<section class="card"><div class="lab">Allenamento saltato?</div><button class="btn" id="salto" aria-pressed="${x.s}" style="margin:0">${x.s?'Sì, saltato. Tocca per annullare':'Segna che l’ho saltato'}</button>${x.s?`<p style="margin-top:10px">${esc(d.salti)}</p>`:''}</section>`:''}
+  <section class="card"><div class="lab">Diario</div>
+    <div class="conta"><span>Acqua, bicchieri da 250 ml</span><div><button data-a="-1" aria-label="Un bicchiere in meno">−</button><span>${x.a}/${ac}</span><button data-a="1" aria-label="Un bicchiere in più">+</button></div></div>
+    <span>Gonfiore</span><div class="seg">${['Niente','Poco','Medio','Tanto'].map((l,i)=>`<button data-b="${i}" class="${x.g===i?'on':''}" aria-pressed="${x.g===i}">${l}</button>`).join('')}</div>
+    <label>Note<textarea id="nota" rows="2" maxlength="400" placeholder="Cosa hai cambiato, come ti sei sentito">${esc(x.n)}</textarea></label></section>`;
 }
-function nextOccurrence(dayIndex){
-  const weekDates = getWeekDates();
-  const target = new Date(weekDates[dayIndex]);
-  target.setHours(18,0,0,0);
-  if(target.getTime() < new Date().getTime()) target.setDate(target.getDate()+7);
-  return target;
+function vSett(){
+  const s=S[w];
+  return weeknav()+`<section class="card"><div class="lab">${esc(s.titolo)}</div><p>${esc(s.intro)}</p><a class="btn pieno" href="${s.pdf}?v=${APP_VERSION}" target="_blank" rel="noopener">PDF da stampare</a></section>
+  <section class="card">${s.giorni.map((d,i)=>{const f=q=>d.pasti.find(p=>p.quando===q);return `<button class="gg t-${d.tipo}" data-vai="${i}"><b><i></i>${d.giorno} ${d.num}<small>${d.tot[0].toLocaleString('it-IT',{useGrouping:'always'})} kcal</small></b><p><em>${esc(d.corsa)}</em></p>${f('Pranzo')?`<p>Pranzo: ${esc(f('Pranzo').nome)}</p>`:''}<p>Cena: ${esc(f('Cena').nome)}</p></button>`}).join('')}</section>
+  <section class="card"><div class="lab">Prepara in anticipo</div><ul class="pl">${s.anticipo.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></section>
+  <p class="small">Il menu della settimana dopo arriva il venerdì sera: tocca AGGIORNA in alto.</p>`;
 }
-function pad(n){ return n<10? "0"+n : ""+n; }
-function fmtCal(d){ return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"T"+pad(d.getHours())+pad(d.getMinutes())+"00"; }
-function escapeICS(text){ return String(text).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n"); }
-function spesaListText(){
-  const grouped = {};
-  state.spesaItems.forEach(it=>{ (grouped[it.cat]=grouped[it.cat]||[]).push(it.name); });
-  return SPESA_CAT_ORDER.filter(c=>grouped[c]&&grouped[c].length).map(c=>c+": "+grouped[c].join(", ")).join("\n");
+const BASE='Sale, aceto, limoni, tamari, rosmarino e basilico, 1 testa d’aglio (intero nell’olio, poi via), caffè, tisane';
+function vSpesa(){
+  const s=S[w],k='s:'+s.inizio,x=LS.get(k,{}),mie=LS.get('mie:'+s.inizio,[]);
+  const tot=s.spesa.length+mie.length,ok=s.spesa.filter(v=>x[v.k]).length+mie.filter((m,i)=>x['m:'+m]).length;
+  const riga=(id,nome,q)=>`<button class="sp" data-s="${esc(id)}" aria-pressed="${!!x[id]}"><i>✓</i><span>${esc(nome)}</span><strong>${esc(q)}</strong></button>`;
+  return weeknav()+`<section class="card"><div class="lab">Una spesa, tutta la settimana</div><p>Falla entro ${esc(s.spesa_entro)}.</p><div class="bar"><div style="width:${tot?ok/tot*100:0}%"></div></div><p class="small">${ok} di ${tot} presi</p><button class="btn" id="share">Manda la lista</button></section>
+  ${['Frigo','Frutta e verdura','Dispensa'].map(c=>`<section class="card"><div class="lab">${c}</div>${c==='Dispensa'?'<p class="small" style="margin-bottom:8px">Le quantità sono quelle che servono: guarda prima cosa hai già in casa.</p>':''}${s.spesa.filter(v=>v.cat===c).map(v=>riga(v.k,v.nome,v.q)).join('')}${c==='Dispensa'?`<p class="small" style="border-top:1px solid var(--line);padding-top:10px">Sempre in casa: ${BASE}.</p>`:''}</section>`).join('')}
+  <section class="card"><div class="lab">Aggiunte mie</div>${mie.map(m=>riga('m:'+m,m,'')).join('')}<div class="riga"><input id="mia" maxlength="60" aria-label="Aggiungi alla spesa" placeholder="Es. detersivo"><button class="btn" id="add">Aggiungi</button></div></section>`;
 }
-function openGoogleCalendar(){
-  const start = nextOccurrence(state.spesaDay);
-  const end = new Date(start.getTime()+30*60000);
-  const params = new URLSearchParams({
-    action:"TEMPLATE",
-    text:"Spesa settimanale 🛒",
-    dates: fmtCal(start)+"/"+fmtCal(end),
-    details: spesaListText(),
-    recur: "RRULE:FREQ=WEEKLY;BYDAY="+DAY_ICS[state.spesaDay],
-  });
-  window.open("https://calendar.google.com/calendar/render?"+params.toString(), "_blank");
+function medie(P){const K=Object.keys(P).sort();return K.map(k=>{const t=new Date(k+'T12:00');const v=K.filter(j=>{const z=(t-new Date(j+'T12:00'))/864e5;return z>=0&&z<7}).map(j=>P[j]);return[k,v.reduce((a,b)=>a+b,0)/v.length]})}
+function grafico(P){
+  const M=medie(P).slice(-30);if(M.length<2)return '<p class="small">Il grafico compare dalla seconda pesata.</p>';
+  const V=M.flatMap(m=>[m[1],P[m[0]]]),lo=Math.floor(Math.min(...V)-.5),hi=Math.ceil(Math.max(...V)+.5),t0=new Date(M[0][0]),t1=new Date(M[M.length-1][0]);
+  const X=k=>38+(new Date(k)-t0)/(t1-t0)*330,Y=v=>14+(hi-v)/(hi-lo)*130,e=k=>+k.slice(8)+'/'+(+k.slice(5,7));
+  return `<svg viewBox="0 0 380 172" width="100%" role="img" aria-label="Andamento del peso: media di 7 giorni ora ${it(M[M.length-1][1])} chili">${[hi,(hi+lo)/2,lo].map(v=>`<line x1="38" x2="372" y1="${Y(v)}" y2="${Y(v)}" stroke="#d8e4dd"/><text x="0" y="${Y(v)+4}">${it(v)}</text>`).join('')}${M.map(m=>`<circle cx="${X(m[0])}" cy="${Y(P[m[0]])}" r="3" fill="#9DB3A6"/>`).join('')}<polyline fill="none" stroke="#1E7A4C" stroke-width="3" stroke-linejoin="round" points="${M.map(m=>X(m[0])+','+Y(m[1])).join(' ')}"/><text x="38" y="168">${e(M[0][0])}</text><text x="372" y="168" text-anchor="end">${e(M[M.length-1][0])}</text></svg><p class="small">Linea: media di 7 giorni. Punti: singole pesate.</p>`;
 }
-function downloadICS(){
-  const start = nextOccurrence(state.spesaDay);
-  const end = new Date(start.getTime()+30*60000);
-  const now = new Date();
-  const stamp = now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate())+"T"+pad(now.getHours())+pad(now.getMinutes())+pad(now.getSeconds())+"Z";
-  const uid = "spesa-"+Date.now()+"@dieta-antigonfiore";
-  const ics = [
-    "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Dieta anti-gonfiore//IT","CALSCALE:GREGORIAN",
-    "BEGIN:VEVENT","UID:"+uid,"DTSTAMP:"+stamp,"DTSTART:"+fmtCal(start),"DTEND:"+fmtCal(end),
-    "RRULE:FREQ=WEEKLY;BYDAY="+DAY_ICS[state.spesaDay],
-    "SUMMARY:Spesa settimanale","DESCRIPTION:"+escapeICS(spesaListText()),
-    "END:VEVENT","END:VCALENDAR"
-  ].join("\r\n");
-  const blob = new Blob([ics], {type:"text/calendar;charset=utf-8"});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url; a.download = "spesa-settimanale.ics";
-  document.body.appendChild(a); a.click(); document.body.removeChild(a);
-  setTimeout(()=>URL.revokeObjectURL(url), 2000);
+function lettura(P){
+  const M=medie(P);if(!M.length)return '';const u=M[M.length-1],p=M.filter(m=>new Date(u[0])-new Date(m[0])>=6.5*864e5).pop();
+  let t=`<div class="kpi" style="grid-template-columns:1fr 1fr;color:#fff"><div style="background:var(--verde)"><b>${it(u[1])} kg</b>media 7 giorni</div><div style="background:var(--verde)"><b>${p?(u[1]-p[1]>0?'+':'')+it(u[1]-p[1])+' kg':'—'}</b>in una settimana</div></div>`;
+  if(p&&(p[1]-u[1])/p[1]>.01)t+='<p style="margin-top:12px"><b>Stai scendendo troppo in fretta.</b> Oltre l’1% a settimana si perde anche muscolo: aggiungi 50 g di riso o pasta al giorno e mandami il riepilogo.</p>';
+  return t;
 }
-
-function getWeekKey(d){
-  d = d || new Date();
-  const date = new Date(d.getTime()); date.setHours(0,0,0,0);
-  const jan1 = new Date(date.getFullYear(),0,1);
-  const days = Math.floor((date - jan1)/86400000);
-  const week = Math.ceil((days + jan1.getDay() + 1)/7);
-  return date.getFullYear()+"-W"+week;
+function vPeso(){
+  const P=LS.get('peso',{}),K=Object.keys(P).sort().reverse(),t=OGGI();
+  return `<section class="card"><div class="lab">Pesata di oggi</div><p class="small">Lunedì, mercoledì e venerdì, appena sveglio e dopo il bagno. Conta la media, non il singolo numero.</p><div class="riga"><input id="kg" inputmode="decimal" aria-label="Peso in chili" placeholder="Es. 80,4" value="${P[t]?it(P[t]):''}"><button class="btn pieno" id="pesa">Salva</button></div><p class="small" id="errpeso" role="status"></p>${lettura(P)}</section>
+  <section class="card"><div class="lab">Andamento</div>${grafico(P)}${K.slice(0,8).map(k=>`<div class="conta" style="margin:0;border-top:1px solid var(--line);padding:4px 0"><span>${+k.slice(8)}/${+k.slice(5,7)}</span><div>${it(P[k])} kg<button data-del="${k}" aria-label="Cancella la pesata del ${k}">×</button></div></div>`).join('')}</section>
+  <section class="card"><div class="lab">Riepilogo per Claude</div><p>Il venerdì tocca qui e incolla il testo nella chat: ci sono pesate, pasti, gonfiore e note degli ultimi 7 giorni. Con quello calibro il menu dopo.</p><button class="btn pieno" id="riep">Copia riepilogo</button><p class="small" id="riepmsg" role="status" style="margin-top:8px"></p><textarea id="rieptxt" rows="8" readonly hidden aria-label="Testo del riepilogo"></textarea></section>
+  <p class="small">Peso e diario restano solo su questo telefono.</p>`;
 }
-function emptyCounts(){ return {magri:{pranzo:0,cena:0},grassi:{pranzo:0,cena:0},legumi:{pranzo:0,cena:0},cereali:{pranzo:0,cena:0}}; }
-
-let state = {
-  tab:"oggi",
-  meal: (new Date().getHours() < 15 ? "pranzo" : "cena"),
-  counts: emptyCounts(),
-  query:"",
-  openAlim: {}, // accordion state Alimenti tab
-  openCard: {}, // "esempi" expand state Oggi tab
-  checked: {}, // checklist Recupero tab (solo in sessione, non persistito)
-  spesaItems: freshSpesaItems(),
-  spesaDay: todayIndex(),
-  spesaInput: "",
-  altroView: null,
-  ricettaMeal: (new Date().getHours() < 15 ? "pranzo" : "cena"),
-  ricettaIdx: null,
-};
-
-(function loadStorage(){
-  try{
-    const raw = localStorage.getItem("dieta-tracker-v1");
-    if(raw){
-      const data = JSON.parse(raw);
-      if(data.weekKey === getWeekKey() && data.counts){
-        state.counts = Object.assign(emptyCounts(), data.counts);
-        return;
-      }
-    }
-  }catch(e){}
-  saveStorage();
-})();
-function saveStorage(){
-  try{ localStorage.setItem("dieta-tracker-v1", JSON.stringify({weekKey:getWeekKey(), counts:state.counts})); }catch(e){}
+function riepilogo(){
+  const P=LS.get('peso',{}),o=['RIEPILOGO DIETA (Velocci Food '+APP_VERSION+')'];
+  for(let i=6;i>=0;i--){const D=new Date();D.setDate(D.getDate()-i);const k=iso(D);let d=null;S.forEach(s=>s.giorni.forEach(z=>{if(z.data===k)d=z}));const x=diario(k);
+    if(!d&&!P[k])continue;
+    const r=[k];if(P[k])r.push('peso '+it(P[k])+' kg');
+    if(d){const no=d.pasti.filter(p=>!x.m[p.quando]).map(p=>p.quando);r.push('pasti '+(d.pasti.length-no.length)+'/'+d.pasti.length+(no.length&&no.length<d.pasti.length?' (non segnati: '+no.join(', ')+')':''));if(x.s)r.push('allenamento saltato')}
+    r.push('acqua '+x.a);if(x.g!=null)r.push('gonfiore '+['niente','poco','medio','tanto'][x.g]);if(x.n)r.push('note: '+x.n);o.push(r.join(' · '))}
+  const M=medie(P);if(M.length)o.push('Media 7 giorni: '+it(M[M.length-1][1])+' kg');return o.join('\n');
 }
-
-(function loadSpesa(){
-  try{
-    const raw = localStorage.getItem("dieta-spesa-v1");
-    if(raw){
-      const data = JSON.parse(raw);
-      if(data.weekKey === getWeekKey() && Array.isArray(data.items)){ state.spesaItems = data.items; return; }
-    }
-  }catch(e){}
-  state.spesaItems = freshSpesaItems();
-  saveSpesa();
-})();
-function saveSpesa(){
-  try{ localStorage.setItem("dieta-spesa-v1", JSON.stringify({weekKey:getWeekKey(), items:state.spesaItems})); }catch(e){}
+const CIBI=[
+['Proteine','Uova, tofu compatto, tempeh, Parmigiano, Grana, Pecorino, Emmenthal, Caciocavallo, cacioricotta, feta fino a 50 g','Ricotta, fiocchi di formaggio, mozzarella, stracchino, crescenza, lupini'],
+['Legumi','Lenticchie e piselli in scatola sciacquati, 40 g, solo a pranzo','Fagioli, fave, ceci in quantità, due legumi insieme'],
+['Cereali','Riso, patate, polenta, quinoa, pasta di riso o mais, avena fino a 50 g, pane bianco a lievito madre fino a 109 g','Piatti grandi di pasta di grano, pane integrale comune, segale, prodotti con inulina'],
+['Verdure','Carote, spinaci, bietole, lattuga, rucola, radicchio, cetrioli 75 g, fagiolini 75 g, zucchine 65 g, pomodorini 45 g, peperone rosso 43 g','Cipolla, aglio, porro, scalogno, cavolfiore, funghi, carciofi, asparagi'],
+['Frutta','Arancia 1, mandarini 1, mirtilli 60 g, fragole 65 g, banana ancora soda 100 g, ananas','Kiwi (per te mai), mela, pera, mango, anguria, frutta secca dolce, succhi'],
+['Latticini freschi','Latte e yogurt delattosati','Latte e yogurt normali'],
+['Condimenti','Olio, aceto, limone, tamari, erbe fresche, spezie pure','Dado, sughi pronti, hummus, mix di spezie, miele, agave'],
+['Dolce','Fondente almeno 70%, 20-30 g al giorno','Tutto quello “senza zucchero”: polioli E420, E421, E953, E965, E966, E967'],
+['Bere','Acqua liscia, caffè, tè, tisane','Alcol fino al 14 marzo, bibite, acqua frizzante, birra analcolica, kombucha']];
+function cibi(q){q=q.toLowerCase().trim();const l=CIBI.filter(c=>!q||c.join(' ').toLowerCase().includes(q));return l.length?l.map(c=>`<div style="border-top:1px solid var(--line);padding:10px 0"><b>${c[0]}</b><p class="si"><b>Sì</b> ${c[1]}</p><p class="no"><b>No</b> ${c[2]}</p></div>`).join(''):'<p class="small">Non è in lista. Nel dubbio chiedimelo in chat prima di comprarlo.</p>'}
+function vGuida(){return `<section class="card"><div class="lab">Cosa sì, cosa no</div><input id="q" type="search" aria-label="Cerca un alimento" placeholder="Cerca: pane, zucchine, feta"><div id="cibi" style="margin-top:8px">${cibi('')}</div></section>
+<section class="card"><div class="lab">Le regole</div><table><tr><td>Alcol e gassate</td><td>Zero fino al brindisi di Roma, 14 marzo.</td></tr><tr><td>Dolci</td><td>Uno a settimana, nella cena libera del sabato. Ogni giorno 20 g di fondente dopo pranzo.</td></tr><tr><td>Deficit</td><td>−300 kcal lunedì, giovedì e domenica, fino al 24 gennaio. Mai nei giorni di corsa.</td></tr><tr><td>Pranzo dopo la corsa</td><td>Mai saltato, mai alleggerito.</td></tr><tr><td>Fuori pasto</td><td>Solo gli spuntini del menu. Se hai fame vera: riso, patate o uno yogurt in più, e scrivilo nelle note.</td></tr><tr><td>Dopo una serata</td><td>Si torna al menu del giorno. Niente digiuni né corse extra.</td></tr></table></section>
+<section class="card"><div class="lab">Se non trovi qualcosa</div><table><tr><td>Tempeh</td><td>Tofu compatto, stessa quantità</td></tr><tr><td>Cacioricotta 80 g</td><td>50 g di feta e 15 g di Parmigiano</td></tr><tr><td>Pasta di riso o mais</td><td>Riso, stessi grammi. In etichetta niente farina di legumi né inulina</td></tr><tr><td>Quinoa o polenta</td><td>Riso, stessi grammi</td></tr><tr><td>Bietole, radicchio</td><td>Spinaci o lattuga</td></tr><tr><td>Mirtilli</td><td>1 arancia o 1 mandarino</td></tr><tr><td>Pane a lievito madre</td><td>Gallette di riso: 7 ogni 80 g di pane</td></tr></table></section>
+<section class="card"><div class="lab">Cena fuori</div><ul class="pl"><li>Pizza a lunga lievitazione, margherita o verdure grigliate senza cipolla.</li><li>Risotto o patate sono la scelta più tranquilla. Chiedi sempre se c’è la cipolla nel soffritto.</li><li>Dopo, 10-15 minuti a piedi e non ti sdrai subito.</li></ul></section>
+<section class="card"><div class="lab">Fonti</div><p class="small">FODMAP e gonfiore: Gibson e Shepherd, J Gastroenterol Hepatol 2010; Halmos et al., Gastroenterology 2014. Porzioni: Monash University FODMAP. Lievito madre: Loponen e Gänzle, Foods 2018. Formaggi stagionati: Lactose residual content in PDO cheeses, PMC. Proteine: Jäger et al., JISSN 2017; Areta et al., J Physiol 2013; Res et al., Med Sci Sports Exerc 2012. Carboidrati e gel: Burke et al., J Sports Sci 2011; Thomas et al., ACSM/AND 2016. Ritmo del calo: Helms et al., JISSN 2014; Mountjoy et al., Br J Sports Med 2018. Alcol e recupero: Barnes, Sports Med 2014. Camminata dopo cena: Hosseini-Asl et al., 2021.</p><p class="small" style="margin-top:8px">Calorie e nutrienti sono stime dalle tabelle di composizione degli alimenti. Se il gonfiore peggiora o cambia, senti il medico.</p></section>`}
+const V={oggi:vOggi,settimana:vSett,spesa:vSpesa,peso:vPeso,guida:vGuida};
+function render(su){
+  $('nav').innerHTML=Object.keys(V).map(k=>`<button data-t="${k}" class="${k===tab?'on':''}" ${k===tab?'aria-current="page"':''}>${k}</button>`).join('');
+  $('main').innerHTML=V[tab]();if(su)scrollTo(0,0);
 }
-(function loadSpesaDay(){
-  try{
-    const raw = localStorage.getItem("dieta-spesa-day-v1");
-    if(raw!==null){ state.spesaDay = parseInt(raw,10); return; }
-  }catch(e){}
-})();
-function saveSpesaDay(){
-  try{ localStorage.setItem("dieta-spesa-day-v1", String(state.spesaDay)); }catch(e){}
-}
-function addCustomSpesaItem(){
-  const val = (state.spesaInput||"").trim();
-  if(!val) return;
-  state.spesaItems.push({id:"custom-"+Date.now(), name:val, cat:"Altro", checked:false, custom:true});
-  state.spesaInput = "";
-  saveSpesa();
-  render();
-}
-
-function itemRow(it){
-  const r = RISK[it.risk] || RISK.ok;
-  return `<div class="item">
-    <span class="dot" style="background:${r.color}"></span>
-    <div style="flex:1"><p class="item-name">${it.name}</p>${it.note?`<p class="item-note">${it.note}</p>`:""}</div>
-    <span class="item-risk" style="color:${r.color}">${r.label}</span>
-  </div>`;
-}
-
-function renderOggi(){
-  const meal = state.meal;
-  const cats = CATEGORIES.filter(c=>c.id!=="condimenti");
-  return `
-  <div class="toprow">
-    <div class="segmented">
-      <button class="seg ${meal==='pranzo'?'active':''}" data-setmeal="pranzo">☀️ Pranzo</button>
-      <button class="seg ${meal==='cena'?'active':''}" data-setmeal="cena">🌙 Cena</button>
-    </div>
-    <button class="resetbtn" data-reset="1">↺ Reset</button>
-  </div>
-  ${cats.map(c=>mealCard(c,meal)).join("")}
-  <div class="sourcelist" style="padding-top:4px">Le frequenze settimanali si basano su: Gibson PR & Shepherd SJ, <i>FODMAP approach</i>, J Gastroenterol Hepatol, 2010 · Halmos EP et al., Gastroenterology, 2014 · Jäger R et al., <i>ISSN Protein Position Stand</i>, J Int Soc Sports Nutr, 2017 (target 1.6-1.8g/kg/die) · Thomas DT et al., <i>ACSM/AND Position Stand: Nutrition and Athletic Performance</i>, 2016.</div>
-  `;
-}
-
-function mealCard(cat, meal){
-  const open = !!state.openCard[cat.id+meal];
-  if(cat.always){
-    return `<div class="card">
-      <div class="cardhead" data-toggle="${cat.id}${meal}">
-        <div class="left"><span class="ic-circle">${cat.icon}</span>
-          <div><p class="cardtitle">${cat.label}</p><p class="cardsub">Sempre disponibili</p></div>
-        </div>
-        <span class="chev">${open?"▴":"▾"}</span>
-      </div>
-      ${open?`<div class="itemlist">${cat.items.map(itemRow).join("")}</div>`:""}
-    </div>`;
-  }
-  const target = TARGETS[cat.id] ? TARGETS[cat.id][meal] : undefined;
-  if(target === 0){
-    return `<div class="card dim">
-      <div class="cardhead"><div class="left"><span class="ic-circle dim">${cat.icon}</span>
-        <div><p class="cardtitle" style="color:#a8a29e">${cat.label}</p><p class="cardsub dim">Mai a ${meal}</p></div></div>
-      </div></div>`;
-  }
-  if(target === null || target === undefined){
-    return `<div class="card">
-      <div class="cardhead" data-toggle="${cat.id}${meal}">
-        <div class="left"><span class="ic-circle">${cat.icon}</span>
-          <div><p class="cardtitle">${cat.label}</p><p class="cardsub">Sempre disponibili a ${meal}</p></div>
-        </div>
-        <span class="chev">${open?"▴":"▾"}</span>
-      </div>
-      ${open?`<div class="itemlist">${cat.items.map(itemRow).join("")}</div>`:""}
-    </div>`;
-  }
-  const count = (state.counts[cat.id] && state.counts[cat.id][meal]) || 0;
-  const pct = Math.min(100, (count/target)*100);
-  return `<div class="card">
-    <div class="cardhead">
-      <div class="left"><span class="ic-circle">${cat.icon}</span>
-        <div><p class="cardtitle">${cat.label}</p><p class="cardsub muted">${count} / ${target} questa settimana</p></div>
-      </div>
-      <div class="counters">
-        <button class="roundbtn" data-bump="${cat.id}" data-meal="${meal}" data-delta="-1">−</button>
-        <button class="roundbtn plus" data-bump="${cat.id}" data-meal="${meal}" data-delta="1">+</button>
-      </div>
-    </div>
-    <div class="progress ${count>=target?'full':''}"><div style="width:${pct}%"></div></div>
-    <button class="examplesbtn" data-toggle="${cat.id}${meal}">Esempi alimenti ${open?"▴":"▾"}</button>
-    ${open?`<div class="itemlist">${cat.items.map(itemRow).join("")}</div>`:""}
-  </div>`;
-}
-
-function renderAlimenti(){
-  const q = state.query.trim().toLowerCase();
-  const blocks = CATEGORIES.map(cat=>{
-    const items = q ? cat.items.filter(it=>it.name.toLowerCase().includes(q)) : cat.items;
-    if(q && items.length===0) return "";
-    const isOpen = q ? true : !!state.openAlim[cat.id];
-    return `<div class="card">
-      <div class="cardhead" data-alimtoggle="${cat.id}">
-        <div class="left"><span class="ic-circle" style="background:#f0eee9;color:#57534e">${cat.icon}</span><p class="cardtitle">${cat.label}</p></div>
-        ${q?"":`<span class="chev">${isOpen?"▴":"▾"}</span>`}
-      </div>
-      ${cat.rule && isOpen?`<div class="rule">ℹ️ ${cat.rule}</div>`:""}
-      ${isOpen?`<div class="itemlist">${items.map(itemRow).join("")}</div>`:""}
-    </div>`;
-  }).join("");
-  return `
-    <div class="search"><span>🔍</span><input id="searchbox" placeholder="Cerca un alimento..." value="${state.query.replace(/"/g,'&quot;')}"></div>
-    ${blocks}
-    <div class="legend">
-      ${Object.entries(RISK).map(([k,r])=>`<span class="legendchip"><span class="dot" style="background:${r.color};width:7px;height:7px"></span>${r.label}</span>`).join("")}
-    </div>
-    <div class="sourcelist">Fonti: Gibson PR & Shepherd SJ, <i>Evidence-based dietary management of functional gastrointestinal symptoms: the FODMAP approach</i>, J Gastroenterol Hepatol, 2010 · Halmos EP et al., <i>A diet low in FODMAPs reduces symptoms of IBS</i>, Gastroenterology, 2014 · Monash University FODMAP Blog — porzioni di legumi in scatola · PMC/NCBI — <i>Lactose Residual Content in PDO Cheeses</i> (Parmigiano Reggiano e Grana Padano)</div>
-  `;
-}
-
-function renderAlcol(){
-  return `
-  <div class="card">
-    <div class="alcohead"><span class="ic-circle">🍺</span><p class="cardtitle">Birra: 5 leve da usare</p></div>
-    <ul class="alcolist">
-      <li><span class="alcosparkle">✨</span><span><b>Carbonatazione:</b> versala nel bicchiere, falla "respirare" un minuto, bevi a piccoli sorsi e non a stomaco vuoto.</span></li>
-      <li><span class="alcosparkle">✨</span><span><b>Volume:</b> 1 media (33cl) a occasione è meglio di mezzo litro+.</span></li>
-      <li><span class="alcosparkle">✨</span><span><b>Alterna:</b> su 2-3 occasioni/settimana, sostituiscine una con vino secco o un distillato liscio.</span></li>
-      <li><span class="alcosparkle">✨</span><span><b>Tipo:</b> artigianali poco gassate o "in fusto" spesso gonfiano meno di quelle frizzanti.</span></li>
-      <li><span class="alcosparkle">✨</span><span><b>Timing:</b> evitala insieme a pasti ricchi di legumi o cereali abbondanti.</span></li>
-    </ul>
-  </div>
-  <div class="card greencard">
-    <div class="cardhead" style="cursor:default"><div class="left"><span class="ic-circle">🍷</span><p class="cardtitle">Scelte più "gentili"</p></div></div>
-    <p class="body">Vino secco (rosso, bianco, rosato, spumante secco, ~150ml) e distillati puri — vodka, gin, whisky, tequila, brandy.</p>
-  </div>
-  <div class="card redcard">
-    <div class="cardhead" style="cursor:default"><div class="left"><span class="ic-circle">🍸</span><p class="cardtitle">Da evitare comunque</p></div></div>
-    <p class="body">Vini dolci/liquorosi (porto, sherry, vini da dessert), cocktail con succhi concentrati o bibite gassate zuccherate, mixer "senza zucchero" con polioli.</p>
-  </div>
-  <div class="footnote">✓ Hai escluso intolleranze/patologie con i controlli medici: il gonfiore generale risponde meglio a una riduzione del carico complessivo che a colpire un solo alimento.</div>
-  <div class="sourcelist">Fonti: Gibson & Shepherd, J Gastroenterol Hepatol, 2010 · Halmos et al., Gastroenterology, 2014 · Braganza SF et al., revisioni su alcol e sintomi gastrointestinali funzionali · Nota sulla carbonatazione: la CO₂ si libera direttamente nel tratto GI, aumentando la distensione intestinale indipendentemente dal contenuto FODMAP della bevanda (Barrett JS et al.)</div>
-  `;
-}
-
-function renderRecupero(){
-  const stasera = [
-    "Acqua abbondante prima di dormire (l'alcol disidrata)",
-    "10-15 minuti di passeggiata dopo cena, anche corta",
-    "Non sdraiarti subito: aspetta almeno 1-2 ore",
-    "Stop a birra/bibite gassate per il resto della serata",
-  ];
-  const domattina = [
-    "Acqua appena svegli",
-    "Tisana digestiva: menta piperita o zenzero, se ti piace",
-    "Ascolta la fame reale: non serve saltare la colazione",
-  ];
-  const domani = [
-    "Torna alla lista a basso impatto: riso/patate, proteine magre, verdure preferite",
-    "Niente altri trigger nello stesso giorno: no cipolla/aglio, no altri fritti, no birra",
-    "Allenamento ok se previsto: intensità moderata, tanta acqua",
-  ];
-  const checklist = (id, items) => `<div class="checklist">${items.map((t,i)=>{
-    const key = id+i, done = !!state.checked[key];
-    return `<div class="check-item ${done?'done':''}" data-check="${key}">
-      <span class="check-box">${done?'✓':''}</span><span class="check-text">${t}</span>
-    </div>`;
-  }).join("")}</div>`;
-
-  return `
-  <div class="introcard">
-    <p>Pizza, fritto e qualche birra in più: gonfiano per <b>4 motivi insieme</b> — volume del pasto, grassi che rallentano lo svuotamento gastrico, glutine/lattosio della pizza e carbonatazione della birra. Non è un problema, è normale. Ecco come farla passare prima.</p>
-  </div>
-
-  <p class="sectionlabel">Stasera, appena puoi</p>
-  ${checklist("stasera", stasera)}
-
-  <p class="sectionlabel">Domani mattina</p>
-  ${checklist("mattina", domattina)}
-
-  <p class="sectionlabel">Pasti di domani</p>
-  ${checklist("domani", domani)}
-
-  <div class="calmcard">
-    <p class="cardtitle">Cosa NON serve fare</p>
-    <p>Non serve saltare pasti, allenarti più del solito o "punire" la serata di ieri. Un pasto pesante isolato non vanifica nulla: va solo lasciato smaltire con calma, tornando alla normalità dal pasto successivo.</p>
-  </div>
-  <div class="footnote">✓ Una camminata di 10-15 minuti dopo i pasti ha mostrato in uno studio clinico un effetto sul gonfiore funzionale pari o superiore ai farmaci procinetici.</div>
-  `;
-}
-
-
-function renderAllenamenti(){
-  return `
-  <div class="introcard">
-    <p>Corri sempre a stomaco vuoto la mattina presto: i due pasti che contano davvero sono <b>la cena della sera prima</b> e <b>il pranzo dopo la corsa</b>. La colazione pre-corsa, nel tuo caso, non è nell'equazione.</p>
-  </div>
-
-  <div class="card">
-    <div class="cardhead" style="cursor:default"><div class="left"><span class="ic-circle">🌙</span>
-      <div><p class="cardtitle">La sera prima</p><p class="cardsub muted">Il pasto che conta di più</p></div>
-    </div></div>
-    <p class="cardbody">Punta su carboidrati a basso impatto come riso o patate (meglio della pasta integrale, più ricca di fibre insolubili che possono disturbare la mattina dopo), una porzione di proteina magra (uova, tofu, formaggi stagionati) e verdure cotte invece di crude abbondanti. Evita legumi (mai a cena nel tuo schema), fritti e alcol nelle sere prima di un allenamento importante — rallenta il recupero muscolare. Finisci di cenare almeno 2-3 ore prima di andare a dormire. Se il giorno dopo ti aspetta una corsa lunga o un allenamento di qualità, alza leggermente la quota di carboidrati rispetto a una cena normale.</p>
-  </div>
-
-  <div class="card">
-    <div class="cardhead" style="cursor:default"><div class="left"><span class="ic-circle">🏃</span>
-      <div><p class="cardtitle">La mattina, a stomaco vuoto</p><p class="cardsub muted">Nessun cambiamento necessario</p></div>
-    </div></div>
-    <p class="cardbody">Per le uscite normali (fino a 60-75 minuti) correre a digiuno è una pratica diffusa e sicura, soprattutto se ti sei alimentato bene la sera prima: continua così. Un bicchiere d'acqua prima di uscire va sempre bene. Solo per le corse lunghe o particolarmente intense in ottica maratona, se senti il bisogno, un piccolo spuntino veloce (un sorso di succo diluito, una banana piccola, un cucchiaino di miele) può aiutare — ma è un'opzione, non un obbligo.</p>
-  </div>
-
-  <div class="card">
-    <div class="cardhead" style="cursor:default"><div class="left"><span class="ic-circle">☀️</span>
-      <div><p class="cardtitle">Il pranzo dopo</p><p class="cardsub muted">Il vero pasto di recupero</p></div>
-    </div></div>
-    <p class="cardbody">È il pasto che ricarica davvero: punta a mangiare entro 1-2 ore dal rientro. Carboidrati in porzione piena — riso, patate o pasta, di più nei giorni di corsa lunga — più 20-30g circa di proteine da uova, tofu o formaggi stagionati per il recupero muscolare, verdure a basso impatto e buona idratazione (un pizzico di sale in più se la corsa era lunga o faceva caldo). Non è il pasto da "alleggerire" pensando di aver già bruciato calorie: è il contrario, è il più importante della giornata per recuperare bene.</p>
-  </div>
-
-  <div class="sourcelist">Fonti: ACSM/AND Position Stand (Thomas et al., 2016) · Periodizzazione dei carboidrati (Burke, 2007) · ISSN Position Stand on Nutrient Timing (Kerksick et al., 2017) · FODMAP e sintomi gastrointestinali da esercizio (Lis et al.)</div>
-  `;
-}
-
-function renderIntegratori(){
-  const sup = (icon, title, badge, badgeType, body) => `
-    <div class="card">
-      <div class="cardhead" style="cursor:default"><div class="left">
-        <span class="ic-circle" ${badgeType==="warn"?'style="background:var(--warn-soft);color:var(--warn)"':""}>${icon}</span>
-        <p class="cardtitle">${title}</p>
-      </div></div>
-      <p class="cardbody">${body}</p>
-      <span class="${badgeType==="warn"?"warnbadge":"dosebadge"}">${badge}</span>
-    </div>`;
-
-  return `
-  <div class="introcard">
-    <p>Tutto quello che trovi qui è <b>legale</b>: nutrienti naturali o integratori da banco regolarmente in commercio, nessuna sostanza dopante o proibita. Per ferro e B12 in particolare, fai prima un esame del sangue e parlane con un medico — vanno integrati solo se servono davvero, non "per sicurezza".</p>
-  </div>
-
-  ${sup("🩸","Vitamina B12","Solo se carenza confermata","warn","Mangiando uova e latticini il rischio è più basso rispetto a una dieta vegana, ma resta una vitamina da monitorare con un esame periodico, soprattutto con un carico di allenamento alto. Se carente, integrazione orale standard su indicazione medica.")}
-
-  ${sup("🥬","Ferro","Solo dopo esame ferritina","warn","I runner hanno un rischio aggiunto di bassi livelli di ferro per micro-perdite legate allo sforzo. Il ferro vegetale si assorbe meno: abbinalo a fonti di vitamina C (peperone, kiwi, limone) ed evita caffè/tè vicino ai pasti ricchi di ferro. Il dosaggio va deciso con un medico in base ai valori del sangue — non c'è una dose generica sicura per tutti.")}
-
-  ${sup("☀️","Vitamina D","1000-2000 UI/die (valuta con esame)","ok","Livelli bassi sono comuni soprattutto con poca esposizione solare, specie nei mesi invernali. È generalmente sicura da integrare a dosi moderate; ideale verificare il valore nel sangue per tarare la dose.")}
-
-  ${sup("🐟","Omega-3 (EPA/DHA)","Da alghe, fonte vegetariana","ok","Mangiando pesce solo ~10 volte/anno, gli omega-3 a catena lunga sono scarsi nella tua dieta. Quelli vegetali (semi di lino, noci) si convertono poco in EPA/DHA: un integratore a base di alghe è l'opzione vegetariana più efficace.")}
-
-  ${sup("💪","Creatina monoidrato","3-5g/die, tutti i giorni","ok","È l'integratore ergogenico legale più studiato in assoluto (ISSN), sicuro anche nel lungo periodo. I vegetariani partono spesso con riserve muscolari di creatina più basse, quindi possono trarne un beneficio relativo maggiore. Non serve la fase di carico: bastano 3-5g/giorno con costanza, in qualsiasi momento della giornata, con un bicchiere d'acqua in più.")}
-
-  ${sup("🧂","Sali minerali / elettroliti","Nei giorni di corsa lunga o caldo","ok","Utili per prevenire crampi nelle sessioni più lunghe o con sudorazione abbondante. Controlla l'etichetta: alcune polveri contengono dolcificanti polialcoli (sorbitolo, xilitolo) che possono gonfiare — meglio evitarli.")}
-
-  ${sup("☕","Caffeina","100-200mg, opzionale","ok","Tra gli ergogenici legali più studiati: può aiutare in sessioni lunghe o di qualità. Testala sempre in allenamento prima, mai per la prima volta il giorno di una gara, e tieni conto della tua tolleranza intestinale — in alcune persone può accentuare il gonfiore.")}
-
-  ${sup("🥤","Proteine in polvere","Solo se serve, non essenziale","ok","Se con la dieta raggiungi già 1.6-1.8g/kg/die di proteine, non ti serve. Se vuoi un aiuto pratico, whey (visto che mangi latticini) o un mix vegetale vanno bene — controlla solo che non contengano inulina/FOS o polioli come riempitivi, spesso presenti nelle barrette proteiche.")}
-
-  <div class="sourcelist">Fonti: Kreider et al., ISSN Position Stand on Creatine, J Int Soc Sports Nutr, 2017 · Jäger et al., ISSN Position Stand on Protein, 2017 · Rogerson, Vegan diets: practical advice for athletes, J Int Soc Sports Nutr, 2017 · Revisioni su micronutrienti in atleti vegetariani/vegani (B12, ferro, omega-3, vitamina D)<br><br>Questa sezione è informativa e non sostituisce il parere di un medico o di un nutrizionista sportivo, soprattutto per i dosaggi di ferro e B12.</div>
-  `;
-}
-
-function renderAltroMenu(){
-  const items = [
-    {id:"alcol", icon:"🍺", title:"Alcol", sub:"Birra, vino, gestione"},
-    {id:"recupero", icon:"🔄", title:"Recupero", sub:"Serate impegnative"},
-    {id:"dolci", icon:"🍦", title:"Dolci e Gelato", sub:"Cosa scegliere, cosa evitare"},
-    {id:"integratori", icon:"💊", title:"Integratori", sub:"Legali, no doping"},
-  ];
-  return items.map(it=>`
-    <div class="menuitem" data-altroopen="${it.id}">
-      <div class="left"><span class="ic-circle">${it.icon}</span>
-        <div><p class="menutitle">${it.title}</p><p class="menusub">${it.sub}</p></div>
-      </div>
-      <span class="chev">›</span>
-    </div>`).join("");
-}
-
-function renderAltro(){
-  if(!state.altroView) return renderAltroMenu();
-  const titles = {alcol:"Alcol", recupero:"Recupero", dolci:"Dolci e Gelato", integratori:"Integratori"};
-  const backrow = `<div class="backrow" data-altroback="1"><span class="arrow">←</span><span class="label">${titles[state.altroView]}</span></div>`;
-  let body = "";
-  if(state.altroView==="alcol") body = renderAlcol();
-  else if(state.altroView==="recupero") body = renderRecupero();
-  else if(state.altroView==="dolci") body = renderDolci();
-  else body = renderIntegratori();
-  return backrow + body;
-}
-
-function renderDolci(){
-  const row = (risk, name, note) => {
-    const cfg = {ok:{c:"var(--ok)",l:"Via libera"}, mod:{c:"var(--warn)",l:"Attenzione"}, bad:{c:"var(--bad)",l:"Limita/evita"}};
-    const r = cfg[risk];
-    return `<div class="item"><span class="dot" style="background:${r.c}"></span><div style="flex:1"><p class="item-name">${name}</p>${note?`<p class="item-note">${note}</p>`:""}</div><span class="item-risk" style="color:${r.c}">${r.l}</span></div>`;
-  };
-  return `
-  <div class="introcard">
-    <p>La regola più importante sui dolci e sul gonfiore: <b>"senza zucchero" non significa senza FODMAP</b>. I dolcificanti polialcoli (sorbitolo, maltitolo, xilitolo, mannitolo) usati in gran parte dei prodotti "light" e "diet" sono tra i trigger più potenti di gonfiore e crampi intestinali. Il saccarosio normale (zucchero da tavola), in quantità ragionevole, è molto meno problematico.</p>
-  </div>
-
-  <p class="sectionlabel">Dolci — semaforo</p>
-  <div class="card">
-    <div class="itemlist">
-      ${row("ok","Cioccolato fondente ≥70%, max 30g","A questa porzione è classificato low-FODMAP (Monash University). Oltre i 30g il lattosio residuo e i fruttani iniziano a salire.")}
-      ${row("ok","Crostata di fragole o lamponi (piccola porzione)","Frutta a basso fruttosio; base di pasta frolla con zucchero normale è tollerata in porzione.")}
-      ${row("ok","Biscotti semplici a base di riso o avena","Preferibili ai biscotti di frumento in grandi porzioni.")}
-      ${row("ok","Zucchero semolato, zucchero di canna","Saccarosio: non è un FODMAP, in quantità normali non gonfierà l'intestino.")}
-      ${row("mod","Cioccolato al latte, cioccolato bianco","Contengono più lattosio e spesso sorbitolo come dolcificante aggiunto. Porzione piccola, verifica etichetta.")}
-      ${row("mod","Biscotti integrali / farro / frumento, porzione piccola","I fruttani del frumento aumentano con la quantità: 1-2 biscotti ok, non l'intero pacchetto.")}
-      ${row("mod","Crostata con marmellata di frutti rossi","Ok se la marmellata non è con mele/pere o sciroppo di agave. Ricotta come farcitura: limitare.")}
-      ${row("bad","Qualsiasi dolce con miele o sciroppo d'agave","Miele e agave: altissimo contenuto di fruttosio libero — tra i trigger FODMAP più potenti.")}
-      ${row("bad","Dolci \"senza zucchero\" / \"light\" / \"diet\"","Spesso contengono maltitolo (E965), sorbitolo (E420) o xilitolo (E967): effetto lassativo e gonfiore garantiti.")}
-      ${row("bad","Crostata ricotta e visciole (o ciliegie)","Doppio trigger: ricotta alta in lattosio + visciole/ciliegie molto ricche di sorbitolo.")}
-      ${row("bad","Caramelle gommose, gomme da masticare","Quasi sempre polialcoli o sorbitolo. Le gomme da masticare senza zucchero in particolare.")}
-    </div>
-  </div>
-
-  <p class="sectionlabel">Gelato — guida pratica</p>
-  <div class="card">
-    <div class="itemlist">
-      ${row("ok","Sorbetto / granita di limone, fragola, lampone","Base: acqua + frutta + zucchero semolato. Niente lattosio, niente polialcoli se artigianale. La scelta migliore.")}
-      ${row("ok","Granita di caffè, mandorla (artigianale)","Ok se senza additivi o sciroppi.")}
-      ${row("mod","Gelato alla crema artigianale, 1 pallina","Ha del lattosio (panna, latte), ma meno di un latticino fresco. Una pallina in un'uscita occasionale è gestibile.")}
-      ${row("mod","Gelato industriale confezionato","Più additivi, spesso più lattosio e a volte polialcoli. Controlla sempre l'etichetta.")}
-      ${row("bad","Gelato \"senza zucchero\" / \"light\" / \"no sugar added\"","Quasi sempre maltitolo o sorbitolo come sostituto — peggio del gelato normale per il gonfiore.")}
-      ${row("bad","Gelato con miele, crema di nocciole con agave","Fruttosio libero in abbondanza.")}
-    </div>
-  </div>
-
-  <div class="calmcard" style="margin-top:4px">
-    <p class="cardtitle">Regola dei polialcoli — da memorizzare</p>
-    <p>Sull'etichetta cerca: sorbitolo (E420), mannitolo (E421), xilitolo (E967), maltitolo (E965), isomalt (E953), lattitolo (E966). Se ne trovi uno → meglio scegliere qualcosa d'altro. Questo vale per dolci, gomme, caramelle, "energy bar", yogurt light e gelati dietetici.</p>
-  </div>
-
-  <div class="sourcelist" style="margin-top:14px">Fonti: Halmos EP et al., <i>A diet low in FODMAPs reduces symptoms of IBS</i>, Gastroenterology, 2014 · Gibson PR & Shepherd SJ, J Gastroenterol Hepatol, 2010 · Monash University FODMAP App — dati su porzioni di cioccolato, frutta, sorbetto · Barrett JS et al., <i>Dietary poorly absorbed short-chain carbohydrates increase delivery of water and fermentable substrates to the proximal colon</i>, Aliment Pharmacol Ther, 2010 · Shepherd SJ et al., <i>Fructose malabsorption and symptoms of IBS</i>, Clin Gastroenterol Hepatol, 2006 · Staudacher HM et al., <i>Mechanisms and efficacy of dietary FODMAP restriction in IBS</i>, Nat Rev Gastroenterol Hepatol, 2017</div>
-  `;
-}
-
-const RICETTE = {
-  pranzo:[
-    {nome:"Riso con uova strapazzate e spinaci",tempo:"15 min",ingredienti:["Riso 90g (secco)","Uova 2","Spinaci freschi 100g","Olio EVO 10g","Parmigiano grattugiato 10g","Sale, pepe, noce moscata q.b."],passaggi:["Cuoci il riso in acqua salata, scola e tieni da parte.","In padella con olio fai appassire gli spinaci 3-4 minuti.","Aggiungi le uova e mescola per ottenere uova strapazzate morbide.","Unisci il riso, mescola bene e servi con Parmigiano."],nota:"Proteine ~26g · Carboidrati ~72g · Grassi ~18g — ideale come pranzo post-corsa.",fonti:"Kerksick et al., ISSN Nutrient Timing, 2017 · Halmos et al., Gastroenterology, 2014"},
-    {nome:"Pasta con tofu e peperoni",tempo:"20 min",ingredienti:["Pasta 85g","Tofu compatto 150g","Peperone giallo o rosso ½","Pomodori pelati 100g","Olio EVO 10g","Pecorino stagionato 15g","Basilico, sale, pepe q.b."],passaggi:["Taglia il tofu a cubetti e il peperone a listarelle.","Rosola il tofu in olio 3-4 minuti finché dorato, aggiungi il peperone.","Versa i pomodori pelati schiacciati, aggiusta di sale e cuoci 8 minuti.","Cuoci la pasta al dente, saltala nel sugo e servi con pecorino e basilico."],nota:"Proteine ~28g · Carboidrati ~82g · Grassi ~16g — tofu al posto della carne senza alzare il carico FODMAP.",fonti:"Gibson & Shepherd, J Gastroenterol Hepatol, 2010 · Jäger et al., ISSN, 2017"},
-    {nome:"Insalata di lenticchie e carote",tempo:"10 min",ingredienti:["Lenticchie in scatola sciacquate 40g","Carote 2 medie","Cetriolo ½","Feta 50g","Olio EVO 10g","Succo di limone, sale, cumino q.b."],passaggi:["Sciacqua bene le lenticchie in scatola e scolale.","Gratta le carote o tagliale a julienne. Taglia il cetriolo a rondelle.","Sbricola la feta sopra le verdure.","Condisci con olio, limone e un pizzico di cumino. Mescola e servi."],nota:"Proteine ~18g · Carboidrati ~30g · Grassi ~18g — lenticchie sciacquate: oligosaccaridi ridotti fino al 70% (Monash University).",fonti:"Monash University FODMAP blog · Gibson & Shepherd, 2010"},
-    {nome:"Patate al forno con uova e rosmarino",tempo:"35 min",ingredienti:["Patate 350g","Uova 2","Olio EVO 10g","Rosmarino fresco q.b.","Paprika dolce, sale, pepe q.b.","Parmigiano 15g"],passaggi:["Taglia le patate a cubetti, condisci con olio, sale, rosmarino e paprika.","Inforna a 200°C per 25 minuti, rigirando a metà.","A 5 minuti dalla fine crea due spazi tra le patate e rompi le uova direttamente dentro.","Rinforna finché l'albume è rappreso ma il tuorlo è ancora morbido. Servi con Parmigiano."],nota:"Proteine ~22g · Carboidrati ~65g · Grassi ~20g — le patate sono tra le fonti di carboidrati a minore carico FODMAP.",fonti:"Halmos et al., Gastroenterology, 2014 · Thomas et al., ACSM/AND, 2016"},
-    {nome:"Riso saltato con tofu e zucchine",tempo:"20 min",ingredienti:["Riso 90g (secco)","Tofu compatto 150g","Zucchine 2 piccole","Tamari (senza glutine) 1 cucchiaio","Olio EVO 10g","Zenzero fresco grattugiato, sesamo q.b."],passaggi:["Cuoci il riso e lascialo intiepidire (meglio del giorno prima).","Taglia il tofu a cubetti e le zucchine a dadini.","Rosola il tofu in olio caldo finché dorato, aggiungi le zucchine e cuoci 3 minuti.","Unisci il riso e il tamari, salta a fuoco alto. Servi con zenzero e sesamo."],nota:"Proteine ~24g · Carboidrati ~74g · Grassi ~15g — tamari: meno frumento della classica salsa di soia.",fonti:"Gibson & Shepherd, 2010 · Lis et al., Int J Sport Nutr, FODMAP ed esercizio"},
-  ],
-  cena:[
-    {nome:"Frittata di zucchine e pecorino",tempo:"15 min",ingredienti:["Uova 3","Zucchine 2 piccole","Pecorino stagionato grattugiato 20g","Olio EVO 10g","Menta fresca (opzionale), sale, pepe q.b."],passaggi:["Taglia le zucchine a rondelle sottili e rosolale in olio 5 minuti finché dorate.","Sbatti le uova con pecorino, sale e pepe.","Versa le uova sulle zucchine, cuoci con coperchio 4 minuti a fuoco medio.","Gira la frittata e finisci 2 minuti. Servi con foglie di menta."],nota:"Proteine ~28g · Grassi ~24g · Carboidrati ~5g — cena a basso carico di carboidrati, zero FODMAP rilevanti.",fonti:"Halmos et al., 2014 · Gibson & Shepherd, 2010 — pecorino stagionato: lattosio residuo quasi nullo (PMC/NCBI)"},
-    {nome:"Tofu al forno con melanzane e carote",tempo:"30 min",ingredienti:["Tofu compatto 200g","Melanzana 1 piccola","Carote 2","Olio EVO 10g","Tamari 1 cucchiaio","Paprika affumicata, cumino, sale q.b.","Succo di ½ limone"],passaggi:["Taglia il tofu a fette spesse 1 cm, marinalo 10 minuti con tamari, paprika e limone.","Taglia melanzane e carote a cubetti, condisci con olio e cumino.","Disponi tutto su una teglia con carta forno.","Cuoci a 200°C per 22 minuti, girando a metà. Servi con succo di limone extra."],nota:"Proteine ~24g · Grassi ~16g · Carboidrati ~18g — cena proteica a basso impatto FODMAP.",fonti:"Jäger et al., ISSN, 2017 · Halmos et al., 2014"},
-    {nome:"Uova al tegamino su spinaci e pomodori",tempo:"10 min",ingredienti:["Uova 2","Spinaci freschi 150g","Pomodori ciliegino 8","Olio EVO 10g","Parmigiano 15g","Basilico, sale, pepe q.b."],passaggi:["In padella con olio fai appassire gli spinaci 2-3 minuti, aggiungi i pomodori.","Crea due spazi tra le verdure e rompi le uova direttamente nella padella.","Copri con coperchio e cuoci 3-4 minuti finché l'albume è rappreso.","Servi con Parmigiano grattugiato, pepe e basilico."],nota:"Proteine ~22g · Grassi ~18g · Carboidrati ~8g — cena leggera, zero carboidrati aggiunti, ideale nei giorni di riposo.",fonti:"Gibson & Shepherd, 2010 · Thomas et al., ACSM/AND, 2016 — linee guida deficit calorico nei giorni di riposo"},
-    {nome:"Zucchine ripiene di tofu e feta",tempo:"35 min",ingredienti:["Zucchine 2 grandi","Tofu compatto 120g","Feta 40g","Pomodori pelati 50g","Olio EVO 10g","Origano, pepe q.b.","Pecorino stagionato 10g (per gratinare)"],passaggi:["Taglia le zucchine a metà nel senso della lunghezza e svuotale tenendo la polpa.","Sbriciola il tofu, uniscilo alla polpa di zucchine, ai pomodori schiacciati e alla feta sbriciolata.","Condisci con olio, origano e pepe. Riempi le zucchine.","Spolvera con pecorino e inforna a 190°C per 25 minuti."],nota:"Proteine ~26g · Grassi ~20g · Carboidrati ~12g — senza cereali, ideale nelle sere di riposo.",fonti:"Halmos et al., 2014 · PMC/NCBI su contenuto lattosio formaggi DOP"},
-    {nome:"Omelette di peperoni e caciocavallo",tempo:"12 min",ingredienti:["Uova 3","Peperone rosso ½","Caciocavallo stagionato 30g","Olive nere 6-8","Olio EVO 10g","Sale, pepe, origano q.b."],passaggi:["Taglia il peperone a listarelle sottili e rosolalo in olio per 5 minuti.","Sbatti le uova con sale e pepe, versale sui peperoni.","Distribuisci il caciocavallo a scaglie e le olive.","Cuoci 3 minuti su un lato, poi piega a metà e servi."],nota:"Proteine ~30g · Grassi ~26g · Carboidrati ~10g — caciocavallo stagionato: lattosio quasi assente.",fonti:"PMC/NCBI — Lactose residual content in PDO cheeses · Halmos et al., 2014"},
-  ]
-};
-
-function renderRicette(){
-  const meal = state.ricettaMeal;
-  const bank = RICETTE[meal];
-  const idx = state.ricettaIdx;
-  const r = (idx !== null && idx < bank.length) ? bank[idx] : null;
-
-  const recipeHtml = r ? `
-    <div class="riccard">
-      <p class="cardtitle" style="font-family:Georgia,serif;font-size:16px">${r.nome}</p>
-      <p class="ricmeta">⏱ ${r.tempo} &nbsp;·&nbsp; 1 porzione</p>
-      <p class="sectionlabel" style="margin-top:8px">Ingredienti</p>
-      <p class="inglist">${r.ingredienti.map(i=>"· "+i).join("<br>")}</p>
-      <p class="sectionlabel">Passaggi</p>
-      ${r.passaggi.map((p,i)=>`<div class="ricstep"><span class="stepnum">${i+1}</span><span>${p}</span></div>`).join("")}
-      <div class="ricnota">📊 ${r.nota}</div>
-      <div class="sourcelist" style="margin-top:6px">Fonti: ${r.fonti}</div>
-    </div>` : `<div class="emptyrec">🍳<br><br>Premi il pulsante per generare<br>una ricetta anti-gonfiore</div>`;
-
-  return `
-  <div class="toprow">
-    <div class="segmented">
-      <button class="seg ${meal==="pranzo"?"active":""}" data-setricmeal="pranzo">☀️ Pranzo</button>
-      <button class="seg ${meal==="cena"?"active":""}" data-setricmeal="cena">🌙 Cena</button>
-    </div>
-  </div>
-  <button class="genbtn" data-genera="1">🎲 Genera ricetta${r?" diversa":""}</button>
-  ${recipeHtml}
-  <div class="footnote">✓ Tutte le ricette escludono cipolla, aglio, latticini freschi, eccesso di legumi e altri trigger FODMAP.<br>Fonti: Gibson & Shepherd, J Gastroenterol Hepatol, 2010 · Halmos et al., Gastroenterology, 2014 · ISSN Position Stands (Jäger et al., 2017; Kreider et al., 2017).</div>
-  `;
-}
-
-function renderSpesa(){
-  const weekDates = getWeekDates();
-  const today = new Date(); today.setHours(0,0,0,0);
-  const chips = weekDates.map((d,i)=>{
-    const isToday = d.getTime()===today.getTime();
-    const picked = state.spesaDay===i;
-    return `<div class="daychip ${isToday?'istoday':''} ${picked?'picked':''}" data-pickday="${i}">
-      <span class="daychip-name">${DAY_NAMES[i]}</span><span class="daychip-num">${d.getDate()}</span>
-    </div>`;
-  }).join("");
-
-  const grouped = {};
-  state.spesaItems.forEach(it=>{ (grouped[it.cat] = grouped[it.cat]||[]).push(it); });
-  const listHtml = SPESA_CAT_ORDER.filter(c=>grouped[c]&&grouped[c].length).map(cat=>{
-    const rows = grouped[cat].map(it=>`
-      <div class="check-item ${it.checked?'done':''}" data-checkspesa="${it.id}">
-        <span class="check-box">${it.checked?'✓':''}</span>
-        <span class="check-text">${it.name}</span>
-        ${it.custom?`<span class="delbtn" data-delspesa="${it.id}">✕</span>`:""}
-      </div>`).join("");
-    return `<p class="sectionlabel">${cat}</p><div class="checklist">${rows}</div>`;
-  }).join("");
-
-  const next = nextOccurrence(state.spesaDay);
-  const nextLabel = "Promemoria: " + next.toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"}) + ", 18:00";
-
-  return `
-  <div class="card">
-    <div class="cardhead" style="cursor:default"><div class="left"><span class="ic-circle">🛒</span>
-      <div><p class="cardtitle">Giorno della spesa</p><p class="cardsub muted">${nextLabel}</p></div>
-    </div></div>
-    <div class="weekrow">${chips}</div>
-    <div class="calbuttons">
-      <button class="calbtn" data-addgcal="1">📅 Aggiungi a Google Calendar</button>
-      <button class="calbtn outline" data-addics="1">⬇️ Scarica promemoria (.ics per Apple/Outlook)</button>
-    </div>
-  </div>
-
-  ${listHtml}
-
-  <div class="addrow">
-    <input id="spesa-input" placeholder="Aggiungi un alimento..." value="${(state.spesaInput||"").replace(/"/g,'&quot;')}">
-    <button data-addspesa="1">+</button>
-  </div>
-  <button class="resetbtn" style="margin:14px 2px 0" data-resetspesa="1">↺ Ripristina lista base</button>
-  <div class="footnote" style="padding-top:14px">✓ L'orario (18:00) è un default: una volta salvato l'evento puoi cambiarlo liberamente dal tuo calendario.</div>
-  <div class="sourcelist">Gli alimenti in lista riflettono le categorie a basso carico FODMAP: Gibson & Shepherd, J Gastroenterol Hepatol, 2010 · Halmos et al., Gastroenterology, 2014 · Monash University FODMAP app (porzioni di legumi in scatola) · PMC/NCBI — <i>Lactose in PDO Cheeses</i> (formaggi stagionati) · Jäger et al., ISSN, 2017 (fabbisogno proteico vegetariano in allenamento).</div>
-  `;
-}
-
-
-function render(){
-  const content = document.getElementById("content");
-  if(state.tab==="oggi") content.innerHTML = renderOggi();
-  else if(state.tab==="alimenti") content.innerHTML = renderAlimenti();
-  else if(state.tab==="ricette") content.innerHTML = renderRicette();
-  else if(state.tab==="allenamenti") content.innerHTML = renderAllenamenti();
-  else if(state.tab==="spesa") content.innerHTML = renderSpesa();
-  else content.innerHTML = renderAltro();
-
-  document.querySelectorAll(".navbtn").forEach(b=>{
-    b.classList.toggle("active", b.dataset.tab===state.tab);
-  });
-
-  if(state.tab==="alimenti"){
-    const box = document.getElementById("searchbox");
-    if(box){
-      box.focus();
-      const len = box.value.length;
-      box.setSelectionRange(len,len);
-    }
-  }
-}
-
-document.querySelectorAll(".navbtn").forEach(b=>{
-  b.addEventListener("click", ()=>{
-    const t = b.dataset.tab;
-    if(t==="altro") state.altroView = null;
-    state.tab = t;
-    render();
-  });
+async function manda(testo){try{if(navigator.share){await navigator.share({text:testo});return 'ok'}}catch(e){if(e.name==='AbortError')return ''}try{await navigator.clipboard.writeText(testo);return 'copiato'}catch(e){return ''}}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+  if(D.t){tab=D.t;render(true);return}
+  if(D.w){w+=+D.w;g=0;render();return}
+  if(D.g){g=+D.g;render();return}
+  if(D.vai){g=+D.vai;tab='oggi';render(true);return}
+  const k=S[w].giorni[g].data,x=diario(k);
+  if(D.m){x.m[D.m]=!x.m[D.m];salva(k,x);render()}
+  else if(D.a){x.a=Math.max(0,x.a+ +D.a);salva(k,x);render()}
+  else if(D.b){x.g=x.g===+D.b?null:+D.b;salva(k,x);render()}
+  else if(b.id==='salto'){x.s=!x.s;salva(k,x);render()}
+  else if(D.s){const z='s:'+S[w].inizio,o=LS.get(z,{});o[D.s]=!o[D.s];LS.set(z,o);render()}
+  else if(b.id==='add'){const v=$('mia').value.trim();if(v){const z='mie:'+S[w].inizio,o=LS.get(z,[]);if(!o.includes(v))o.push(v);LS.set(z,o);render()}}
+  else if(b.id==='share'){const s=S[w],o=LS.get('s:'+s.inizio,{}),mie=LS.get('mie:'+s.inizio,[]);const r=await manda('Spesa '+s.periodo+'\n'+['Frigo','Frutta e verdura','Dispensa'].map(c=>'\n'+c.toUpperCase()+'\n'+s.spesa.filter(v=>v.cat===c&&!o[v.k]).map(v=>'- '+v.nome+': '+v.q).join('\n')).join('\n')+(mie.length?'\n\nALTRO\n'+mie.filter(m=>!o['m:'+m]).map(m=>'- '+m).join('\n'):''));if(r==='copiato'){b.textContent='Copiata, incollala dove vuoi'}}
+  else if(b.id==='pesa'){const v=parseFloat($('kg').value.replace(',','.'));if(v>=50&&v<=120){const P=LS.get('peso',{});P[OGGI()]=Math.round(v*10)/10;LS.set('peso',P);render()}else $('errpeso').textContent='Scrivi il peso in chili, per esempio 80,4'}
+  else if(D.del){const P=LS.get('peso',{});delete P[D.del];LS.set('peso',P);render()}
+  else if(b.id==='riep'){const t=riepilogo();let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}$('riepmsg').textContent=ok?'Copiato: incollalo nella chat del progetto.':'Copia il testo qui sotto.';const a=$('rieptxt');a.value=t;a.hidden=false}
 });
-
-document.getElementById("content").addEventListener("click", (e)=>{
-  const check = e.target.closest("[data-check]");
-  if(check){ const k = check.dataset.check; state.checked[k] = !state.checked[k]; render(); return; }
-
-  const setmeal = e.target.closest("[data-setmeal]");
-  if(setmeal){ state.meal = setmeal.dataset.setmeal; render(); return; }
-
-  const reset = e.target.closest("[data-reset]");
-  if(reset){ state.counts = emptyCounts(); saveStorage(); render(); return; }
-
-  const bump = e.target.closest("[data-bump]");
-  if(bump){
-    const cat = bump.dataset.bump, meal = bump.dataset.meal, delta = parseInt(bump.dataset.delta,10);
-    const cur = (state.counts[cat] && state.counts[cat][meal]) || 0;
-    state.counts[cat] = Object.assign({}, state.counts[cat], {[meal]: Math.max(0, cur+delta)});
-    saveStorage(); render(); return;
-  }
-
-  const toggle = e.target.closest("[data-toggle]");
-  if(toggle){
-    const k = toggle.dataset.toggle;
-    state.openCard[k] = !state.openCard[k];
-    render(); return;
-  }
-
-  const alimtoggle = e.target.closest("[data-alimtoggle]");
-  if(alimtoggle){
-    const k = alimtoggle.dataset.alimtoggle;
-    state.openAlim[k] = !state.openAlim[k];
-    render(); return;
-  }
-
-  const altroopen = e.target.closest("[data-altroopen]");
-  if(altroopen){ state.altroView = altroopen.dataset.altroopen; render(); return; }
-
-  const altroback = e.target.closest("[data-altroback]");
-  if(altroback){ state.altroView = null; render(); return; }
-
-  const pickday = e.target.closest("[data-pickday]");
-  if(pickday){ state.spesaDay = parseInt(pickday.dataset.pickday,10); saveSpesaDay(); render(); return; }
-
-  const addgcal = e.target.closest("[data-addgcal]");
-  if(addgcal){ openGoogleCalendar(); return; }
-
-  const addics = e.target.closest("[data-addics]");
-  if(addics){ downloadICS(); return; }
-
-  const delspesa = e.target.closest("[data-delspesa]");
-  if(delspesa){
-    const id = delspesa.dataset.delspesa;
-    state.spesaItems = state.spesaItems.filter(it=>it.id!==id);
-    saveSpesa(); render(); return;
-  }
-
-  const checkspesa = e.target.closest("[data-checkspesa]");
-  if(checkspesa){
-    const id = checkspesa.dataset.checkspesa;
-    const it = state.spesaItems.find(x=>x.id===id);
-    if(it) it.checked = !it.checked;
-    saveSpesa(); render(); return;
-  }
-
-  const addspesa = e.target.closest("[data-addspesa]");
-  if(addspesa){ addCustomSpesaItem(); return; }
-
-  const resetspesa = e.target.closest("[data-resetspesa]");
-  if(resetspesa){ state.spesaItems = freshSpesaItems(); saveSpesa(); render(); return; }
-
-  const setricmeal = e.target.closest("[data-setricmeal]");
-  if(setricmeal){ state.ricettaMeal = setricmeal.dataset.setricmeal; state.ricettaIdx = null; render(); return; }
-
-  const genera = e.target.closest("[data-genera]");
-  if(genera){
-    const bank = RICETTE[state.ricettaMeal];
-    const prev = state.ricettaIdx;
-    let next = prev;
-    while(next === prev && bank.length > 1){ next = Math.floor(Math.random()*bank.length); }
-    if(bank.length === 1) next = 0;
-    state.ricettaIdx = next;
-    render(); return;
-  }
-});
-
-document.getElementById("content").addEventListener("input", (e)=>{
-  if(e.target.id==="searchbox"){ state.query = e.target.value; render(); }
-  if(e.target.id==="spesa-input"){ state.spesaInput = e.target.value; }
-});
-
-document.getElementById("content").addEventListener("keydown", (e)=>{
-  if(e.target.id==="spesa-input" && e.key==="Enter"){ e.preventDefault(); addCustomSpesaItem(); }
-});
-
-render();
+document.addEventListener('change',e=>{if(e.target.id==='nota'){const k=giorno().data,x=diario(k);x.n=e.target.value;salva(k,x)}});
+document.addEventListener('input',e=>{if(e.target.id==='q')$('cibi').innerHTML=cibi(e.target.value)});
+$('upd-ver').textContent='v '+APP_VERSION;$('btn-upd').addEventListener('click',()=>checkUpdate(true));
+let ultimo=OGGI();vaiOggi();render();checkUpdate(false);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){checkUpdate(false);if(OGGI()!==ultimo){ultimo=OGGI();vaiOggi();render()}}});
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>

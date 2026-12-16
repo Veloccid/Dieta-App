@@ -1,0 +1,961 @@
+{
+ "inizio": "2027-01-04",
+ "fine": "2027-01-10",
+ "titolo": "Prima settimana piena",
+ "spesa_entro": "sabato 2 o domenica 3 gennaio. Mercoledì 6 è festa",
+ "intro": "58 km: ripetute martedì, medio e tennis mercoledì, lungo da 26 sabato.",
+ "anticipo": [
+  "Pane: affettalo e congelalo, lo tosti al momento.",
+  "Lenticchie e piselli: sciacqua tutta la scatola, usa 40 g e congela il resto in porzioni da 40 g.",
+  "Domenica sera lessa il riso per l'insalata di lunedì e tienilo in frigo.",
+  "Verdure delicate (lattuga, rucola, cetrioli) nei primi giorni; carote, radicchio e patate reggono fino a domenica."
+ ],
+ "giorni": [
+  {
+   "data": "2027-01-04",
+   "tipo": "riposo",
+   "corsa": "Palestra, scheda A o C",
+   "kcal": 2250,
+   "pasti": [
+    {
+     "quando": "Colazione",
+     "nome": "Yogurt, avena e mirtilli",
+     "items": [
+      [
+       "yogurt",
+       170
+      ],
+      [
+       "avena",
+       50
+      ],
+      [
+       "mirtilli",
+       60
+      ],
+      [
+       "misurino",
+       25
+      ]
+     ],
+     "come": "",
+     "porta": false
+    },
+    {
+     "quando": "Pranzo",
+     "nome": "Insalata di riso, lenticchie e feta",
+     "items": [
+      [
+       "riso",
+       80
+      ],
+      [
+       "lenticchie",
+       40
+      ],
+      [
+       "feta",
+       50
+      ],
+      [
+       "carote",
+       80
+      ],
+      [
+       "pomodorini",
+       45
+      ],
+      [
+       "cetrioli",
+       75
+      ],
+      [
+       "olio",
+       10
+      ],
+      [
+       "fondente",
+       20
+      ]
+     ],
+     "come": "Riso lessato la sera prima. Le lenticchie vanno sciacquate a lungo sotto l'acqua.",
+     "porta": true
+    },
+    {
+     "quando": "Spuntino",
+     "nome": "Latte e proteine, prima della palestra",
+     "items": [
+      [
+       "misurino",
+       25
+      ],
+      [
+       "latte",
+       250
+      ],
+      [
+       "arancia",
+       130
+      ]
+     ],
+     "come": "",
+     "porta": false
+    },
+    {
+     "quando": "Cena",
+     "nome": "Frittata, patate e spinaci",
+     "items": [
+      [
+       "uova",
+       180
+      ],
+      [
+       "pecorino",
+       15
+      ],
+      [
+       "patate",
+       300
+      ],
+      [
+       "spinaci",
+       150
+      ],
+      [
+       "olio",
+       10
+      ]
+     ],
+     "come": "Frittata al forno a 180 °C per 15 minuti con il Pecorino dentro. Patate a spicchi nello stesso forno, ma 25 minuti prima.",
+     "porta": false
+    },
+    {
+     "quando": "Pre-nanna",
+     "nome": "Yogurt greco",
+     "items": [
+      [
+       "yogurt",
+       170
+      ]
+     ],
+     "come": "",
+     "porta": false
+    }
+   ],
+   "nota": "Deficit leggero di 300 kcal: si toglie dai cereali, mai dalle proteine.",
+   "salti": "Niente palestra: salta l'arancia dello spuntino, il resto uguale."
+  },
+  {
+   "data": "2027-01-05",
+   "tipo": "qualita",
+   "corsa": "5×1000 m, 12 km + palestra B",
+   "kcal": 3280,
+   "pasti": [
+    {
+     "quando": "Prima della corsa",
+     "nome": "Pane e marmellata",
+     "items": [
+      [
+       "pane",
+       80
+      ],
+      [
+       "marmellata",
+       30
+      ]
+     ],
+     "come": "45-60 minuti prima.",
+     "porta": false
+    },
+    {
+     "quando": "Dopo la corsa",
+     "nome": "Yogurt, avena e banana",
+     "items": [
+      [
+       "yogurt",
+       170
+      ],
+      [
+       "avena",
+       50
+      ],
+      [
+       "banana",
+       100
+      ],
+      [
+       "misurino",
+       25
+      ]
+     ],
+     "come": "Entro un'ora.",
+     "porta": false
+    },
+    {
+     "quando": "Pranzo",
+     "nome": "Pasta al pomodoro e cacioricotta",
+     "items": [
+      [
+       "pastamais",
+       130
+      ],
+      [
+       "passata",
+       100
+      ],
+      [
+       "cacioricotta",
+       70
+      ],
+      [
+       "parmigiano",
+       20
+      ],
+      [
+       "rucola",
+       50
+      ],
+      [
+       "olio",
+       10
+      ],
+      [
+       "fondente",
+       20
+      ]
+     ],
+     "come": "Sugo con aglio intero da togliere e basilico. Se la porti via, condiscila già la mattina.",
+     "porta": true
+    },
+    {
+     "quando": "Spuntino",
+     "nome": "Prima della palestra: gallette e arancia",
+     "items": [
+      [
+       "gallette",
+       40
+      ],
+      [
+       "arachidi",
+       25
+      ],
+      [
+       "arancia",
+       130
+      ]
+     ],
+     "come": "",
+     "porta": false
+    },
+    {
+     "quando": "Cena",
+     "nome": "Riso basmati e tofu al tamari",
+     "items": [
+      [
+       "riso",
+       140
+      ],
+      [
+       "tofu",
+       170
+      ],
+      [
+       "carote",
+       100
+      ],
+      [
+       "peperone",
+       40
+      ],
+      [
+       "zucchine",
+       60
+      ],
+      [
+       "olio",
+       10
+      ]
+     ],
+     "come": "Tofu dorato 8 minuti, verdure a listarelle 5 minuti, riso e tamari alla fine.",
+     "porta": false
+    },
+    {
+     "quando": "Pre-nanna",
+     "nome": "Proteine prima di dormire",
+     "items": [
+      [
+       "misurino",
+       25
+      ],
+      [
+       "latte",
+       200
+      ]
+     ],
+     "come": "Circa 30 minuti prima di andare a letto.",
+     "porta": false
+    }
+   ],
+   "nota": "Giornata più intensa: cereali pieni a ogni pasto.",
+   "salti": "Niente ripetute: salta pane e marmellata del mattino e scendi a 80 g di riso a cena."
+  },
+  {
+   "data": "2027-01-06",
+   "tipo": "doppio",
+   "corsa": "Medio 13 km + tennis",
+   "kcal": 3480,
+   "pasti": [
+    {
+     "quando": "Prima della corsa",
+     "nome": "Pane e marmellata",
+     "items": [
+      [
+       "pane",
+       60
+      ],
+      [
+       "marmellata",
+       25
+      ]
+     ],
+     "come": "45-60 minuti prima.",
+     "porta": false
+    },
+    {
+     "quando": "Dopo la corsa",
+     "nome": "Yogurt, avena e fragole",
+     "items": [
+      [
+       "yogurt",
+       170
+      ],
+      [
+       "avena",
+       50
+      ],
+      [
+       "fragole",
+       65
+      ],
+      [
+       "misurino",
+       25
+      ]
+     ],
+     "come": "Entro un'ora.",
+     "porta": false
+    },
+    {
+     "quando": "Pranzo",
+     "nome": "Risotto con piselli e zucchine",
+     "items": [
+      [
+       "riso",
+       150
+      ],
+      [
+       "piselli",
+       40
+      ],
+      [
+       "zucchine",
+       65
+      ],
+      [
+       "feta",
+       50
+      ],
+      [
+       "parmigiano",
+       20
+      ],
+      [
+       "olio",
+       10
+      ],
+      [
+       "pane",
+       60
+      ],
+      [
+       "fondente",
+       20
+      ]
+     ],
+     "come": "Brodo di sole carote, mai il dado. Feta e Parmigiano per mantecare.",
+     "porta": false
+    },
+    {
+     "quando": "Spuntino",
+     "nome": "Prima del tennis: gallette e banana",
+     "items": [
+      [
+       "gallette",
+       40
+      ],
+      [
+       "arachidi",
+       25
+      ],
+      [
+       "banana",
+       100
+      ]
+     ],
+     "come": "2-3 ore prima.",
+     "porta": false
+    },
+    {
+     "quando": "Cena",
+     "nome": "Dopo il tennis: patate, uova ed Emmenthal",
+     "items": [
+      [
+       "patate",
+       450
+      ],
+      [
+       "uova",
+       120
+      ],
+      [
+       "emmenthal",
+       35
+      ],
+      [
+       "insalata",
+       80
+      ],
+      [
+       "pane",
+       60
+      ],
+      [
+       "olio",
+       15
+      ]
+     ],
+     "come": "Patate lesse schiacciate con olio e rosmarino, uova sode, insalata.",
+     "porta": false
+    },
+    {
+     "quando": "Pre-nanna",
+     "nome": "Proteine prima di dormire",
+     "items": [
+      [
+       "misurino",
+       25
+      ],
+      [
+       "latte",
+       200
+      ]
+     ],
+     "come": "Circa 30 minuti prima di andare a letto.",
+     "porta": false
+    }
+   ],
+   "nota": "Doppia seduta: lo spuntino prima del tennis non si salta.",
+   "salti": "Niente tennis: salta le gallette e togli il pane a cena."
+  },
+  {
+   "data": "2027-01-07",
+   "tipo": "riposo",
+   "corsa": "Riposo totale",
+   "kcal": 2050,
+   "pasti": [
+    {
+     "quando": "Colazione",
+     "nome": "Uova strapazzate e pane",
+     "items": [
+      [
+       "uova",
+       120
+      ],
+      [
+       "pane",
+       80
+      ],
+      [
+       "mandarini",
+       70
+      ]
+     ],
+     "come": "",
+     "porta": false
+    },
+    {
+     "quando": "Pranzo",
+     "nome": "Quinoa, tofu, carote e radicchio",
+     "items": [
+      [
+       "quinoa",
+       60
+      ],
+      [
+       "tofu",
+       150
+      ],
+      [
+       "carote",
+       100
+      ],
+      [
+       "radicchio",
+       80
+      ],
+      [
+       "olio",
+       10
+      ],
+      [
+       "fondente",
+       20
+      ]
+     ],
+     "come": "Radicchio scottato in padella con il tofu, buono anche freddo.",
+     "porta": true
+    },
+    {
+     "quando": "Spuntino",
+     "nome": "Latte, proteine e mirtilli",
+     "items": [
+      [
+       "misurino",
+       25
+      ],
+      [
+       "latte",
+       250
+      ],
+      [
+       "mirtilli",
+       60
+      ]
+     ],
+     "come": "",
+     "porta": false
+    },
+    {
+     "quando": "Cena",
+     "nome": "Patate, bietole e cacioricotta",
+     "items": [
+      [
+       "patate",
+       300
+      ],
+      [
+       "bietole",
+       150
+      ],
+      [
+       "cacioricotta",
+       80
+      ],
+      [
+       "parmigiano",
+       15
+      ],
+      [
+       "olio",
+       5
+      ]
+     ],
+     "come": "Bietole lessate e ripassate. Cacioricotta a fette, calda in padella per 2 minuti.",
+     "porta": false
+    },
+    {
+     "quando": "Pre-nanna",
+     "nome": "Yogurt e proteine",
+     "items": [
+      [
+       "yogurt",
+       170
+      ],
+      [
+       "misurino",
+       25
+      ]
+     ],
+     "come": "Mescola le proteine nello yogurt.",
+     "porta": false
+    }
+   ],
+   "nota": "Giorno di riposo: −300 kcal, proteine piene.",
+   "salti": ""
+  },
+  {
+   "data": "2027-01-08",
+   "tipo": "facile",
+   "corsa": "Facile 7 km",
+   "kcal": 2750,
+   "pasti": [
+    {
+     "quando": "Dopo la corsa",
+     "nome": "Yogurt, avena e banana",
+     "items": [
+      [
+       "yogurt",
+       170
+      ],
+      [
+       "avena",
+       50
+      ],
+      [
+       "banana",
+       100
+      ],
+      [
+       "misurino",
+       25
+      ]
+     ],
+     "come": "Corsa a digiuno, poi questo entro un'ora.",
+     "porta": false
+    },
+    {
+     "quando": "Pranzo",
+     "nome": "Pasta con fagiolini, pomodorini e Pecorino",
+     "items": [
+      [
+       "pastamais",
+       130
+      ],
+      [
+       "fagiolini",
+       75
+      ],
+      [
+       "pomodorini",
+       45
+      ],
+      [
+       "pecorino",
+       35
+      ],
+      [
+       "olio",
+       10
+      ],
+      [
+       "fondente",
+       20
+      ]
+     ],
+     "come": "Fagiolini lessati nell'acqua della pasta, pomodorini saltati, Pecorino alla fine.",
+     "porta": true
+    },
+    {
+     "quando": "Spuntino",
+     "nome": "Gallette, yogurt e un mandarino",
+     "items": [
+      [
+       "gallette",
+       40
+      ],
+      [
+       "arachidi",
+       10
+      ],
+      [
+       "yogurt",
+       170
+      ],
+      [
+       "mandarini",
+       70
+      ]
+     ],
+     "come": "",
+     "porta": false
+    },
+    {
+     "quando": "Cena",
+     "nome": "Pre-lungo: riso, feta e carote",
+     "items": [
+      [
+       "riso",
+       160
+      ],
+      [
+       "feta",
+       50
+      ],
+      [
+       "parmigiano",
+       25
+      ],
+      [
+       "carote",
+       150
+      ],
+      [
+       "olio",
+       5
+      ]
+     ],
+     "come": "Riso in bianco, carote cotte, feta. Cena 2-3 ore prima di dormire.",
+     "porta": false
+    },
+    {
+     "quando": "Pre-nanna",
+     "nome": "Proteine prima di dormire",
+     "items": [
+      [
+       "misurino",
+       25
+      ]
+     ],
+     "come": "Circa 30 minuti prima di andare a letto.",
+     "porta": false
+    }
+   ],
+   "nota": "Domani 26 km: zero legumi e cena ricca di riso.",
+   "salti": "Niente corsa: salta la banana. La cena resta intera, serve al lungo."
+  },
+  {
+   "data": "2027-01-09",
+   "tipo": "lungo",
+   "corsa": "Lungo 26 km, ultimi 6 a ritmo maratona",
+   "kcal": 3990,
+   "pasti": [
+    {
+     "quando": "Prima del lungo",
+     "nome": "Pane e marmellata",
+     "items": [
+      [
+       "pane",
+       100
+      ],
+      [
+       "marmellata",
+       40
+      ]
+     ],
+     "come": "Circa un'ora prima, con un caffè.",
+     "porta": false
+    },
+    {
+     "quando": "Durante",
+     "nome": "6 gel",
+     "items": [
+      [
+       "gel",
+       150
+      ]
+     ],
+     "come": "Circa 60 g di carboidrati l'ora: il primo al km 6-7, poi uno ogni 25 minuti. Uno prima dei 6 km a ritmo maratona.",
+     "porta": false
+    },
+    {
+     "quando": "Subito dopo",
+     "nome": "Frullato di recupero",
+     "items": [
+      [
+       "misurino",
+       25
+      ],
+      [
+       "latte",
+       250
+      ],
+      [
+       "banana",
+       100
+      ]
+     ],
+     "come": "Entro 30-60 minuti.",
+     "porta": false
+    },
+    {
+     "quando": "Pranzo",
+     "nome": "Pasta al pomodoro, tofu e Parmigiano",
+     "items": [
+      [
+       "pastamais",
+       160
+      ],
+      [
+       "passata",
+       100
+      ],
+      [
+       "tofu",
+       150
+      ],
+      [
+       "parmigiano",
+       20
+      ],
+      [
+       "carote",
+       100
+      ],
+      [
+       "pane",
+       80
+      ],
+      [
+       "olio",
+       10
+      ],
+      [
+       "fondente",
+       20
+      ]
+     ],
+     "come": "Tofu sbriciolato e dorato, poi nel sugo come un ragù. Un pizzico di sale in più.",
+     "porta": false
+    },
+    {
+     "quando": "Spuntino",
+     "nome": "Yogurt, avena e fragole",
+     "items": [
+      [
+       "yogurt",
+       170
+      ],
+      [
+       "avena",
+       40
+      ],
+      [
+       "fragole",
+       65
+      ]
+     ],
+     "come": "",
+     "porta": false
+    },
+    {
+     "quando": "Cena",
+     "nome": "Cena libera con dolce",
+     "items": [],
+     "come": "Pizza a lunga lievitazione, o quello che vuoi. Niente alcol né gassate, senza cipolla se puoi scegliere. Dopo, 10-15 minuti a piedi.",
+     "porta": false,
+     "libera": true
+    }
+   ],
+   "nota": "Pranzo intero, sempre. La sera è la cena libera.",
+   "salti": "Lungo spostato a domenica: scambia sabato con domenica, pasti compresi."
+  },
+  {
+   "data": "2027-01-10",
+   "tipo": "riposo",
+   "corsa": "Riposo totale",
+   "kcal": 2050,
+   "pasti": [
+    {
+     "quando": "Colazione",
+     "nome": "Yogurt, avena e mandarini",
+     "items": [
+      [
+       "yogurt",
+       170
+      ],
+      [
+       "avena",
+       40
+      ],
+      [
+       "mandarini",
+       70
+      ],
+      [
+       "misurino",
+       25
+      ]
+     ],
+     "come": "",
+     "porta": false
+    },
+    {
+     "quando": "Pranzo",
+     "nome": "Polenta, tempeh e radicchio",
+     "items": [
+      [
+       "polenta",
+       70
+      ],
+      [
+       "tempeh",
+       130
+      ],
+      [
+       "radicchio",
+       80
+      ],
+      [
+       "olio",
+       10
+      ],
+      [
+       "fondente",
+       20
+      ]
+     ],
+     "come": "Tempeh a fette, 4 minuti per lato con tamari. Radicchio in padella accanto.",
+     "porta": false
+    },
+    {
+     "quando": "Spuntino",
+     "nome": "Arancia e Parmigiano",
+     "items": [
+      [
+       "arancia",
+       130
+      ],
+      [
+       "parmigiano",
+       25
+      ]
+     ],
+     "come": "",
+     "porta": false
+    },
+    {
+     "quando": "Cena",
+     "nome": "Omelette, patate e spinaci",
+     "items": [
+      [
+       "uova",
+       120
+      ],
+      [
+       "emmenthal",
+       30
+      ],
+      [
+       "patate",
+       350
+      ],
+      [
+       "spinaci",
+       150
+      ],
+      [
+       "olio",
+       5
+      ]
+     ],
+     "come": "",
+     "porta": false
+    },
+    {
+     "quando": "Pre-nanna",
+     "nome": "Yogurt greco",
+     "items": [
+      [
+       "yogurt",
+       170
+      ]
+     ],
+     "come": "",
+     "porta": false
+    }
+   ],
+   "nota": "Dopo la cena libera si torna al menu, senza compensare.",
+   "salti": ""
+  }
+ ]
+}
