@@ -229,11 +229,11 @@
     },
     {
      "quando": "Spuntino",
-     "nome": "Prima della palestra: gallette e arancia",
+     "nome": "Prima della palestra: pane, burro di arachidi e arancia",
      "items": [
       [
-       "gallette",
-       40
+       "pane",
+       60
       ],
       [
        "arachidi",
@@ -351,7 +351,7 @@
      "items": [
       [
        "riso",
-       150
+       180
       ],
       [
        "piselli",
@@ -374,10 +374,6 @@
        10
       ],
       [
-       "pane",
-       60
-      ],
-      [
        "fondente",
        20
       ]
@@ -387,11 +383,15 @@
     },
     {
      "quando": "Spuntino",
-     "nome": "Prima del tennis: gallette e banana",
+     "nome": "Prima del tennis: pane, burro di arachidi e banana",
      "items": [
       [
-       "gallette",
-       40
+       "pane",
+       60
+      ],
+      [
+       "marmellata",
+       20
       ],
       [
        "arachidi",
@@ -411,7 +411,7 @@
      "items": [
       [
        "patate",
-       450
+       500
       ],
       [
        "uova",
@@ -427,7 +427,7 @@
       ],
       [
        "pane",
-       60
+       40
       ],
       [
        "olio",
@@ -455,7 +455,7 @@
     }
    ],
    "nota": "Doppia seduta: lo spuntino prima del tennis non si salta.",
-   "salti": "Niente tennis: salta le gallette e togli il pane a cena."
+   "salti": "Niente tennis: salta lo spuntino col pane e togli il pane a cena."
   },
   {
    "data": "2027-01-07",
@@ -647,11 +647,11 @@
     },
     {
      "quando": "Spuntino",
-     "nome": "Gallette, yogurt e un mandarino",
+     "nome": "Pane, yogurt e un mandarino",
      "items": [
       [
-       "gallette",
-       40
+       "pane",
+       60
       ],
       [
        "arachidi",

@@ -19,12 +19,11 @@ def riga(p):
         t=f'<span class="q">{e(p["nome"])}.</span> {corpo[0].upper()+corpo[1:]}' if p['quando'] in('Pranzo','Cena') else corpo[0].upper()+corpo[1:]
     return f'<div class="m"><b>{e(p["quando"])}</b><div>{t}</div></div>'
 def voce(a,q):
-    if a.startswith('Gallette'): return q+' di riso'
     if a.startswith('Proteine'): return q+' di proteine'
     if a.split()[0] in('Uova','Banane','Arance','Mandarini','Gel'): return q
     return f'{corto(a)} {q}'
 def corto(a):
-    for x in (' greco delattosato',' delattosato',' compatto, al naturale',' al naturale',' stagionato',' (anche surgelati)',' (surgelate)',' ancora sode',' (basmati o carnaroli)',' istantanea',' bianco a lievito madre',' di riso semplici',' in scatola, sciacquate',' in scatola, sciacquati',' di solo pomodoro',' 100%',' extravergine',', almeno 70%',' di fragole o arance',' senza polioli (25 g di carboidrati)',' o Grana',' in polvere'): a=a.replace(x,'')
+    for x in (' greco delattosato',' delattosato',' compatto, al naturale',' al naturale',' stagionato',' (anche surgelati)',' (surgelate)',' ancora sode',' (basmati o carnaroli)',' istantanea',' bianco a lievito madre',' in scatola, sciacquate',' in scatola, sciacquati',' di solo pomodoro',' 100%',' extravergine',', almeno 70%',' di fragole o arance',' senza polioli (25 g di carboidrati)',' o Grana',' in polvere'): a=a.replace(x,'')
     return a.replace('Cioccolato fondente','fondente').replace("Fiocchi d'avena",'avena').replace('Pasta di riso o di mais','pasta di riso o mais').lower().replace('parmigiano','Parmigiano').replace('pecorino','Pecorino').replace('emmenthal','Emmenthal')
 def pagina(s):
     R=''.join(f'<div class="d"><div class="h"><b>{d["giorno"]} {int(d["data"][8:])}</b><span>{e(d["corsa"])}</span><span>~{int(d["tot"][0])} kcal · {d["tot"][1]} g proteine</span></div>'+''.join(riga(p) for p in d['pasti'])+'</div>' for d in s['giorni'])

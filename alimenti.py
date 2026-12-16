@@ -38,7 +38,6 @@ A={
 'polenta':F('Polenta istantanea',SECCO,360,8,77,disp=True),
 'avena':F('Fiocchi d\'avena',SECCO,372,13,60,max=52,disp=True),
 'pane':F('Pane bianco a lievito madre',SECCO,270,9,53,max=109),
-'gallette':F('Gallette di riso semplici',SECCO,387,8,81,pezzo=('galletta','gallette',8),disp=True),
 'lenticchie':F('Lenticchie in scatola, sciacquate',SECCO,116,9,15,max=40),
 'piselli':F('Piselli in scatola, sciacquati',SECCO,70,5,9,max=40),
 'passata':F('Passata di solo pomodoro',SECCO,35,1.4,6,max=100,fmt=(700,'bottiglia','bottiglie')),
@@ -52,5 +51,5 @@ A={
 'gel':F('Gel senza polioli (25 g di carboidrati)',SECCO,400,0,100,pezzo=('gel','gel',25),disp=True),
 }
 # Parole che non devono comparire MAI in un menu o in una spesa
-VIETATI=['kiwi','cipoll','scalogno','porro','ricotta','mozzarella','stracchino','miele','agave','maltitolo','sorbitolo','xilitolo','funghi','carciof','cavolfior','hummus']
+VIETATI=['kiwi','cipoll','scalogno','porro','ricotta','mozzarella','stracchino','miele','agave','maltitolo','sorbitolo','xilitolo','funghi','carciof','cavolfior','hummus','gallett']
 LEGUMI={'lenticchie','piselli'}

@@ -32,7 +32,6 @@ def spesa(gs):
             s,p,w=a['pezzo']; c=round(g/w)
             q=str(c)
             if k=='misurino': q=f'{c} misurini'
-            if k=='gallette': q=f'{c} ({math.ceil(c/15)} pacco)' if c<=15 else f'{c} (2 pacchi)'
             if k=='uova': q=f'{c} (confezione da {6 if c<=6 else 10 if c<=10 else 12})'
         elif k=='latte': q=f'{arr(g,500)/1000:g} litri'.replace('.',',') if g>1000 else '1 litro'
         elif a['fmt']:
@@ -67,6 +66,8 @@ def carica(f):
                 if i=='uova': uova+=g/60
             p['righe']=[[A[i]['nome'],qta(i,g)] for i,g in p['items']]
         d['tot']=[round(tk,-1),round(tp),round(tc)]
+        pane=sum(g for p in d['pasti'] for i,g in p['items'] if i=='pane')
+        if pane>(180 if d['tipo']=='lungo' else 160): err.append(f"{d['data']}: pane {pane} g, troppo in un giorno")
         if mis>2: err.append(f"{d['data']}: {mis} misurini (max 2)")
         if not 130<=tp<=175: err.append(f"{d['data']}: proteine {tp:.0f} g fuori da 130-175")
         if abs(tk-d['kcal'])>d['kcal']*.07: err.append(f"{d['data']}: {tk:.0f} kcal contro {d['kcal']} previste")

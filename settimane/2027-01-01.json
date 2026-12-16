@@ -81,11 +81,11 @@
     },
     {
      "quando": "Spuntino",
-     "nome": "Gallette, yogurt e banana",
+     "nome": "Pane, burro di arachidi e banana",
      "items": [
       [
-       "gallette",
-       40
+       "pane",
+       60
       ],
       [
        "arachidi",
@@ -145,7 +145,7 @@
     }
    ],
    "nota": "Domani c'è il lungo: zero legumi, cena semplice, letto presto.",
-   "salti": "Niente corsa: togli le gallette dello spuntino, il resto resta uguale perché domani c'è il lungo."
+   "salti": "Niente corsa: togli il pane dello spuntino, il resto resta uguale perché domani c'è il lungo."
   },
   {
    "data": "2027-01-02",

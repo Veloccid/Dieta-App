@@ -11,3 +11,6 @@ App del menu settimanale: https://veloccid.github.io/Dieta-App/
 
 `index.html` è generato: la grafica si modifica in `src/app.html`. Il repo è pubblico: niente peso o dati personali qui dentro.
 Campi `tipo`: riposo, facile, qualita, doppio, lungo. Servono Python e Playwright con Chromium.
+
+## Gusti
+Niente gallette di riso, mai: non gli piacciono. Al loro posto pane bianco a lievito madre (60 g ogni 5 gallette), fino a 160 g al giorno, 180 nei giorni di lungo, distribuito in più pasti.
