@@ -6,7 +6,7 @@
  "intro": "Tre giorni per entrare nel ritmo: corsa facile, lungo da 24, riposo.",
  "anticipo": [
   "Taglia il pane a fette e congelalo: lo tosti al momento.",
-  "Sabato sera lessa la quinoa: domenica il pranzo si monta in 5 minuti."
+  "Due pasti fuori (sabato sera e domenica a pranzo): la spesa di questi tre giorni è già ridotta."
  ],
  "giorni": [
   {
@@ -259,21 +259,26 @@
     },
     {
      "quando": "Cena",
-     "nome": "Cena libera con dolce",
+     "nome": "Cena del compleanno (60 anni)",
      "items": [],
-     "come": "Pizza a lunga lievitazione, o quello che vuoi. Niente alcol né gassate, senza cipolla se puoi scegliere. Dopo, 10-15 minuti a piedi.",
+     "come": "Mangi quello che c'è, senza pesare niente. Se puoi scegliere: primi al pomodoro o risotti, secondi semplici, patate. Sui piatti con cipolla e sugli antipasti fritti vai piano. La torta sì: è la tua cena libera della settimana. Dopo, 10-15 minuti a piedi.",
      "porta": false,
-     "libera": true
+     "libera": true,
+     "stima": [
+      1300,
+      40,
+      140
+     ]
     }
    ],
-   "nota": "Il pranzo è il pasto più importante della settimana: intero, sempre.",
-   "salti": "Lungo spostato a domenica: scambia sabato con domenica, pasti compresi. La cena libera resta la sera del lungo."
+   "nota": "Il pranzo dopo il lungo è il pasto più importante della settimana: intero, anche se stasera c'è la festa.",
+   "salti": "Lungo spostato a domenica: oggi mangi come un venerdì pre-lungo (cena col riso, quindi alla festa scegli riso, pasta o patate e niente fritti). Domenica dopo il lungo: frullato di recupero subito, poi il pranzo del compleanno, che è il tuo pranzo di recupero."
   },
   {
    "data": "2027-01-03",
    "tipo": "riposo",
    "corsa": "Riposo totale",
-   "kcal": 2050,
+   "kcal": 2300,
    "pasti": [
     {
      "quando": "Colazione",
@@ -296,52 +301,25 @@
        25
       ]
      ],
-     "come": "",
+     "come": "Colazione normale: arrivare al pranzo affamati fa mangiare di più, non di meno.",
      "porta": false
     },
     {
      "quando": "Pranzo",
-     "nome": "Insalata di quinoa, uova e olive",
-     "items": [
-      [
-       "quinoa",
-       60
-      ],
-      [
-       "uova",
-       120
-      ],
-      [
-       "insalata",
-       80
-      ],
-      [
-       "pomodorini",
-       45
-      ],
-      [
-       "cetrioli",
-       75
-      ],
-      [
-       "olive",
-       20
-      ],
-      [
-       "olio",
-       10
-      ],
-      [
-       "fondente",
-       20
-      ]
-     ],
-     "come": "Quinoa sciacquata bene, 15 minuti di cottura. Uova sode.",
-     "porta": false
+     "nome": "Pranzo del compleanno",
+     "items": [],
+     "come": "Come ieri sera: mangi quello che c'è, con le stesse scelte facili (pomodoro, risotto, patate, secondi semplici). Il dolce della settimana l'hai già avuto ieri: qui una fetta di torta piccola, se ti va. Acqua liscia, e dopo una camminata.",
+     "porta": false,
+     "libera": true,
+     "stima": [
+      1100,
+      35,
+      120
+     ]
     },
     {
      "quando": "Spuntino",
-     "nome": "Latte e proteine",
+     "nome": "Latte e proteine, se hai fame",
      "items": [
       [
        "misurino",
@@ -352,35 +330,31 @@
        250
       ]
      ],
-     "come": "",
+     "come": "Se a pranzo hai mangiato tanto, puoi spostarlo a dopo cena.",
      "porta": false
     },
     {
      "quando": "Cena",
-     "nome": "Patate, spinaci e cacioricotta",
+     "nome": "Tofu, patate e spinaci",
      "items": [
       [
+       "tofu",
+       170
+      ],
+      [
        "patate",
-       350
+       150
       ],
       [
        "spinaci",
        150
       ],
       [
-       "cacioricotta",
-       80
-      ],
-      [
-       "parmigiano",
-       15
-      ],
-      [
        "olio",
        5
       ]
      ],
-     "come": "Patate al forno con rosmarino, spinaci ripassati con l'aglio intero da togliere.",
+     "come": "Cena normale e leggera, ma con le proteine piene. Niente salti.",
      "porta": false
     },
     {
@@ -396,7 +370,7 @@
      "porta": false
     }
    ],
-   "nota": "Giorno di riposo: −300 kcal, proteine piene.",
+   "nota": "Oggi niente deficit: con un pranzo fuori non si recupera saltando pasti. Domani si riparte dal menu, uguale.",
    "salti": ""
   }
  ]

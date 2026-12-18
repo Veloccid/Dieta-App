@@ -13,7 +13,7 @@ header{display:flex;align-items:baseline;gap:14px;margin-bottom:2mm}header .l{fo
 .r{display:flex;gap:2mm;align-items:center;padding:.85mm 0;border-bottom:.4pt solid #ccc;break-inside:avoid}.r i{width:3.5mm;height:3.5mm;border:1pt solid #111;border-radius:.7mm;flex-shrink:0}.r b{margin-left:auto;text-align:right;white-space:nowrap}
 .box{break-inside:avoid;margin-top:4mm}.box ul{padding-left:4mm}.box li{margin:.8mm 0}footer{font-size:6.8pt;color:#333;margin-top:1.5mm}'''
 def riga(p):
-    if p.get('libera'): t='<span class="q">Cena libera con dolce.</span> Niente alcol né gassate, poi 10-15 minuti a piedi.'
+    if p.get('libera'): t=f'<span class="q">{e(p["nome"])}.</span> '+(e(p['come'].split('. ')[0])+'.' if p.get('stima') else 'Niente alcol né gassate, poi 10-15 minuti a piedi.')
     else:
         corpo=e(', '.join(voce(a,q) for a,q in p['righe']))
         t=f'<span class="q">{e(p["nome"])}.</span> {corpo[0].upper()+corpo[1:]}' if p['quando'] in('Pranzo','Cena') else corpo[0].upper()+corpo[1:]

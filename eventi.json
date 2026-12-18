@@ -1,0 +1,15 @@
+{
+ "nota": "Pasti fuori e imprevisti già noti, senza dettagli personali. Il menu del venerdì li deve rispettare.",
+ "eventi": [
+  {
+   "data": "2027-01-02",
+   "pasto": "Cena",
+   "cosa": "cena fuori (festa)"
+  },
+  {
+   "data": "2027-01-03",
+   "pasto": "Pranzo",
+   "cosa": "pranzo fuori (festa)"
+  }
+ ]
+}

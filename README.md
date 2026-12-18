@@ -14,3 +14,6 @@ Campi `tipo`: riposo, facile, qualita, doppio, lungo. Servono Python e Playwrigh
 
 ## Gusti
 Niente gallette di riso, mai: non gli piacciono. Al loro posto pane bianco a lievito madre (60 g ogni 5 gallette), fino a 160 g al giorno, 180 nei giorni di lungo, distribuito in più pasti.
+
+## Eventi
+`eventi.json` elenca pasti fuori e imprevisti già noti. Un pasto fuori diventa un pasto con `libera: true` e `stima` [kcal, proteine, carboidrati]. Quel giorno niente deficit, e nei giorni dopo niente compensazioni.

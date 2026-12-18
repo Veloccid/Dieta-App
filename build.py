@@ -52,7 +52,7 @@ def carica(f):
         tk=tp=tc=0; mis=0
         for p in d['pasti']:
             k=sum(A[i]['k']*g/100 for i,g in p['items']); pr=sum(A[i]['p']*g/100 for i,g in p['items']); c=sum(A[i]['c']*g/100 for i,g in p['items'])
-            if p.get('libera'): k,pr,c=LIBERA
+            if p.get('libera'): k,pr,c=p.get('stima',LIBERA)
             p['tot']=[round(k),round(pr),round(c)]; tk+=k;tp+=pr;tc+=c
             L=[i for i,_ in p['items'] if i in LEGUMI]
             if L:
